@@ -31,6 +31,10 @@ namespace mc {
         int retry_base_ms = 1000;       // 第1次重试前的基准等待，之后每次翻倍
         int retry_max_ms = 60000;       // 单次等待上限，服务器要求等的更久（Retry-After）就直接放弃
         int progress_sec = 0;           // >0时每隔这么多秒向stderr打印一行进度
+
+        bool allow_https = true;        // 跟随https://链接和重定向
+        bool tls_verify = true;         // 校验服务器证书，除非连的是自己的测试服务器，否则不要关
+        std::string tls_ca_file;        // 非空时只信任这个PEM文件里的证书，替代系统CA库
     };
 
     struct PageResult {

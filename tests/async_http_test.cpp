@@ -130,9 +130,11 @@ TEST(AsyncHttpTest, ConnectionRefused) {
     EXPECT_NE(r.err.find("connect"), std::string::npos) << r.err;
 }
 
-TEST(AsyncHttpTest, HttpsIsRejectedAsynchronously) {
+TEST(AsyncHttpTest, HttpsDisabledIsRejectedAsynchronously) {
     mc::EventLoop loop;
-    mc::AsyncHttpClient client(loop, 3);
+    mc::TlsOptions tls;
+    tls.enabled = false;
+    mc::AsyncHttpClient client(loop, 3, tls);
     mc::Url u = url_for(443, "/");
     u.scheme = "https";
     Result r;
@@ -144,4 +146,5 @@ TEST(AsyncHttpTest, HttpsIsRejectedAsynchronously) {
     EXPECT_FALSE(r.done);  // 即使是立刻失败，也要等 tick() 才回调
     ASSERT_TRUE(run_until(loop, client, [&] { return r.done; }));
     EXPECT_FALSE(r.resp);
+    EXPECT_NE(r.err.find("https is disabled"), std::string::npos) << r.err;
 }

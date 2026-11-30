@@ -71,7 +71,7 @@ namespace mc {
                       can_retry_(frontier.supports_retry()),  // [Step 7]
                       robots_(robots),
                       limiter_(limiter),
-                      client_(loop_, opt.timeout_sec),
+                      client_(loop_, opt.timeout_sec, TlsOptions{opt.allow_https, opt.tls_verify, opt.tls_ca_file}),
                       wake_(::eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC)),
                       worker_(frontier, sink, opt.max_pages, static_cast<size_t>(opt.concurrency) * 2,
                               [fd = wake_.get()] {
@@ -121,6 +121,10 @@ namespace mc {
                 double rate;
                 double burst;
             };
+
+            bool scheme_ok(const Url& u) const {
+                return u.scheme == "http" || (u.scheme == "https" && opt_.allow_https);
+            }
 
             Limit limit_for(const HostState& hs) const {
                 Limit l{opt_.host_rate, std::max(1.0, opt_.host_burst)};
@@ -249,7 +253,7 @@ namespace mc {
                     auto loc = resp->headers.find("location");
                     if (loc != resp->headers.end()) {
                         auto next = resolve_url(ru, loc->second);
-                        if (next && next->scheme == "http") {
+                        if (next && scheme_ok(*next)) {
                             request_robots(hk, *next, hops + 1);
                             return;
                         }
@@ -371,7 +375,7 @@ namespace mc {
                     auto loc = resp->headers.find("location");
                     if (loc != resp->headers.end()) {
                         auto next = resolve_url(task.url, loc->second);
-                        if (next && next->scheme == "http" && (!opt_.same_host_only || next->host == seed_.host))
+                        if (next && scheme_ok(*next) && (!opt_.same_host_only || next->host == seed_.host))
                             found.emplace_back(*next, task.depth);
                     }
                 } else if (resp->status == 200 && is_html(*resp) && task.depth < opt_.max_depth) {
@@ -380,7 +384,8 @@ namespace mc {
                     for (const auto& raw : links) {
                         auto next = resolve_url(task.url, raw);
                         if (!next) continue;
-                        if (next->scheme != "http") { ++stats_.skipped_unsupported; continue; }
+                        if (!scheme_ok(*next)) { ++stats_.skipped_unsupported; continue; }
+                        if (opt_.same_host_only && next->host != seed_.host) continue;
                         if (opt_.same_host_only && next->host != seed_.host) continue;
                         found.emplace_back(*next, task.depth + 1);
                     }

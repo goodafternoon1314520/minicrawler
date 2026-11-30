@@ -7,7 +7,8 @@
   FLAKY=N             每个 /p/ 页面的前 N 次请求返回 503，之后正常
   RETRY_AFTER=秒      503 时附带 Retry-After 头
   LOG=1               每个请求打印一行 "<到达时间> <路径>"
-  LOG_STATUS=1        日志行末尾追加响应状态码"""
+  LOG_STATUS=1        日志行末尾追加响应状态码
+  TLS_CERT=证书.pem TLS_KEY=私钥.pem  用 HTTPS 提供服务（自签名证书见 README）"""
 import os
 import sys
 import threading
@@ -79,4 +80,11 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 1024
 
 
-Server((os.environ.get("BIND", "127.0.0.1"), PORT), Handler).serve_forever()
+server = Server((os.environ.get("BIND", "127.0.0.1"), PORT), Handler)
+if os.environ.get("TLS_CERT"):
+    import ssl
+
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(os.environ["TLS_CERT"], os.environ["TLS_KEY"])
+    server.socket = ctx.wrap_socket(server.socket, server_side=True)
+server.serve_forever()

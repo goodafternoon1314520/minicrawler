@@ -43,7 +43,7 @@ add_library(mc_core
         src/redis/redis_politeness.cpp
 )
 target_include_directories(mc_core PUBLIC src)
-target_link_libraries(mc_core PUBLIC Threads::Threads)
+target_link_libraries(mc_core PUBLIC Threads::Threads OpenSSL::SSL OpenSSL::Crypto)
 
 # 存储层：依赖MySQL客户端库
 find_package(PkgConfig REQUIRED)
@@ -63,3 +63,5 @@ if (MC_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)
 endif()
+
+find_package(OpenSSL REQUIRED)

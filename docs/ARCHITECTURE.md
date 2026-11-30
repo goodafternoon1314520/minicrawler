@@ -66,3 +66,13 @@ an InnoDB index. All statements are prepared (no string concatenation of untrust
 | robots.txt 4xx | allow all (24 h) |
 | robots.txt 5xx / unreachable | disallow all (5 min) |
 | limiter or Redis errors | fail closed (wait), never fail open |
+
+## TLS
+
+Connection state machine: connecting → (https only) handshaking → sending → receiving.
+OpenSSL tells us which direction it is waiting for (`WANT_READ` / `WANT_WRITE`), and the epoll
+interest set follows that, not what we would like to do next. After every `SSL_read` we keep reading
+while `SSL_pending() > 0`, because decrypted bytes can sit inside OpenSSL while the socket is empty
+and epoll will never wake us for them. A server that closes without `close_notify` is treated as end
+of response (`SSL_OP_IGNORE_UNEXPECTED_EOF`); truncation is detected by the HTTP layer
+(`Content-Length` / chunked framing). Certificate problems are permanent failures and are never retried.

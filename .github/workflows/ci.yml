@@ -52,7 +52,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends cmake g++ pkg-config libmysqlclient-dev
+          sudo apt-get install -y --no-install-recommends cmake g++ pkg-config libmysqlclient-dev libssl-dev
 
       # 较新的内核上 ASan/TSan 会因为地址随机化熵太高而启动失败
       - name: Lower ASLR entropy for sanitizers

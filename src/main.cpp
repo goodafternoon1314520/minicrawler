@@ -35,6 +35,7 @@ namespace {
                      "                              [--retries N] [--retry-base-ms N] [--retry-max-ms N] [--progress S]\n"
                      "                              [--concurrency N] [--per-host N] [--timeout S]\n"
                      "                              [--rate R] [--burst B] [--max-crawl-delay S] [--no-robots]\n"
+                     "                              [--no-https] [--insecure] [--ca-file PATH]\n"
                      "                              [--any-host] [--mysql] [--redis]\n"
                      "                              [--worker-id NAME] [--ns NAME] [--hb-ttl S] [--local-limit]\n"
                      "       minicrawler --stats [--redis]   (show task counts)\n"
@@ -42,6 +43,9 @@ namespace {
                      "                   shared; otherwise it is per process). 0 = off\n"
                      "  --burst B        token bucket size (default 1)\n"
                      "  --no-robots      do not fetch or obey robots.txt (only for sites you own)\n"
+                     "  --ca-file PATH   trust only the certificates in this PEM file (default: system CA store)\n"
+                     "  --insecure       do NOT verify TLS certificates (only for your own test servers)\n"
+                     "  --no-https       skip https:// links instead of following them\n"
                      "  --local-limit    keep the rate limiter in this process even with --redis (for experiments)\n"
                      "env: MC_DB_HOST MC_DB_PORT MC_DB_USER MC_DB_PASS MC_DB_NAME\n"
                      "     MC_REDIS_HOST MC_REDIS_PORT MC_REDIS_PASS\n";
@@ -86,7 +90,13 @@ namespace {
                 o.obey_robots = false;
             } else if (a == "--local-limit") {
                 cli->local_limit = true;
-            } else if ((a == "--worker-id" || a == "--ns") && i + 1 < argc && valid_name(argv[i + 1])) {
+            } else if (a == "--no-https") {
+                o.allow_https = false;
+            } else if (a == "--insecure") {
+                o.tls_verify = false;
+            } else if (a == "--ca-file" && i + 1 < argc) {
+                o.tls_ca_file = argv[++i];
+            }else if ((a == "--worker-id" || a == "--ns") && i + 1 < argc && valid_name(argv[i + 1])) {
                 (a == "--worker-id" ? cli->worker_id : cli->ns) = argv[++i];
             } else if ((a == "--rate" || a == "--burst" || a == "--max-crawl-delay") && i + 1 < argc &&
                        to_double(argv[i + 1], &d)) {
@@ -129,6 +139,7 @@ namespace {
 int main(int argc, char** argv) {
     Cli cli;
     if (!parse_args(argc, argv, &cli)) { usage(); return 1; }
+    if (!cli.opt.tls_verify) std::cerr << "Warning: TLS certificate verification is DISABLED\n";
     if (cli.stats && !cli.redis) cli.mysql = true;
 
     // ---- MySQL：页面存储（以及没有 --redis 时的任务队列）----

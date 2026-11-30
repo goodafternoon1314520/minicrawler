@@ -37,3 +37,8 @@ TEST(HttpResponseTest, Malformed) {
     EXPECT_FALSE(parse_http_response(
             "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nhel"));
 }
+
+TEST(HttpResponseTest, TruncatedContentLengthIsRejected) {
+    EXPECT_FALSE(parse_http_response("HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\nabc"));
+    EXPECT_TRUE(parse_http_response("HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nabc"));
+}

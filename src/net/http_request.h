@@ -8,8 +8,9 @@ namespace mc {
         std::string target = url.path;
         if (!url.query.empty())
             target += "?" + url.query;
+        const int default_port = (url.scheme == "https") ? 443 : 80;
         std::string host = url.host;
-        if (url.port != 80)
+        if (url.port != default_port)
             host += ":" + std::to_string(url.port);
 
         std::string req;

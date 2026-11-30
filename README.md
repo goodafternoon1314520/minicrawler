@@ -7,9 +7,6 @@ design notes in `docs/` explain every decision and trade-off.
 
 ![CI](https://github.com/goodafternoon1314520/minicrawler/actions/workflows/ci.yml/badge.svg)
 
-> **Scope warning:** it speaks plain `http://` only. There is no TLS yet, so it cannot crawl
-> most of the public web. See [Known limitations](#known-limitations).
-
 ## Features
 
 - **Event-driven networking**: one epoll loop drives hundreds of non-blocking connections
@@ -26,6 +23,8 @@ design notes in `docs/` explain every decision and trade-off.
 - **Observability**: per-attempt status histogram, latency percentiles, periodic progress line.
 - **Tested**: unit tests, integration tests against in-process fake servers and a real
   Redis/MySQL, run under ASan, UBSan and TSan in CI.
+- **HTTPS**: non-blocking TLS inside the epoll loop (OpenSSL), certificate chain and host name 
+  verification on by default, SNI, redirects between http and https.
 
 ## Architecture
 
@@ -48,7 +47,7 @@ More detail (threading model, Redis keys, task lifecycle): [docs/ARCHITECTURE.md
 
 ## Build
 
-Requirements: CMake ≥ 3.16, a C++17 compiler, `pkg-config`, and the MySQL client library
+Requirements: CMake ≥ 3.16, a C++17 compiler, `pkg-config`, OpenSSL, and the MySQL client library
 (`libmysqlclient-dev` on Debian/Ubuntu, `mysql-devel` or `mariadb-connector-c-devel` on RHEL-likes).
 
 ```bash
@@ -107,6 +106,9 @@ docker compose down -v          # also wipes the dedup set, so the next run craw
 | `--local-limit` | off | Keep the rate limiter in-process even with `--redis` (for experiments) |
 | `--progress S` | 0 | Print a stats line to stderr every S seconds |
 | `--stats` | | Print queue counters and exit |
+| `--ca-file Path`| | |
+| `--insecure`| | |
+| `--no-https`| | |
 
 Environment: `MC_DB_HOST MC_DB_PORT MC_DB_USER MC_DB_PASS MC_DB_NAME`,
 `MC_REDIS_HOST MC_REDIS_PORT MC_REDIS_PASS`. Credentials are never taken from the command line.
@@ -139,8 +141,6 @@ identifies itself as `minicrawler/0.1`, and defaults to a 500 ms interval per ho
 
 ## Known limitations
 
-- **No HTTPS.** Needs non-blocking TLS (e.g. OpenSSL in the epoll loop). Also no gzip/deflate
-  and no HTTP keep-alive (one connection per request).
 - `getaddrinfo` is blocking (results are cached per host); Redis calls for the rate limiter and
   robots cache run on the event loop thread (dedicated connection, usually sub-millisecond).
 - The command queue to the storage thread is unbounded: a slow database means growing memory
@@ -152,6 +152,15 @@ identifies itself as `minicrawler/0.1`, and defaults to a 500 ms interval per ho
 - HTML link extraction is a hand-written tolerant scanner, not a spec-compliant parser; no `<base>` support.
 - robots.txt: no percent-encoding normalization, `Request-rate` and `Sitemap` are ignored.
 - Latency samples are kept in a vector (fine for tests and benchmarks, not for multi-day runs).
+- Do a full handshake for each request.
+- TLS cryptographic calculations are in the event loop thread.
+- The synchronous http_get and the old Crawler still only support http://, only AsyncCrawler supports HTTPS.
+- http://a.com/x and https://a.com/x are two different URLs.
+- Only use the first address resolved from the domain name.
+- TLS failures for robots.txt are treated as "completely disallowed"
+- No OCSP or CRL revocation checks, no certificate pinning, no ALPN/HTTP2
+- --ca-file is a replacement, not an addition
+- 'Content-Length' not detected; connection with no length information closed, response was truncated
 
 ## License
 

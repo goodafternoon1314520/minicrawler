@@ -98,6 +98,8 @@ namespace mc {
                 size_t n = std::stoul(cl -> second);
                 if (body.size() > n)
                     body.resize(n);
+                if (body.size() < n)
+                    return std::nullopt;                // 连接提前断开，响应被截断
             }
             catch (...) {
                 return std::nullopt;

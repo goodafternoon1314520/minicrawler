@@ -1,6 +1,6 @@
 FROM ubuntu:24.04 AS build
 RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential cmake pkg-config libmysqlclient-dev \
+ && apt-get install -y --no-install-recommends build-essential cmake pkg-config libmysqlclient-dev libssl-dev \
  && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 COPY CMakeLists.txt ./
@@ -10,7 +10,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMC_BUILD_TESTS=OFF \
 
 FROM ubuntu:24.04
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libmysqlclient21 \
+ && apt-get install -y --no-install-recommends libmysqlclient21 libssl3t64 ca-certificates \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --system --no-create-home crawler
 COPY --from=build /src/build/minicrawler /usr/local/bin/minicrawler

@@ -27,7 +27,10 @@ namespace mc {
 // 网络层错误是否值得重试（err 是 AsyncHttpClient 给出的原因文本）
     inline bool is_retryable_error(const std::string& err) {
         if (err.find("too large") != std::string::npos) return false;  // 重试只会再收到同样大的响应
-        if (err.find("only http") != std::string::npos) return false;  // 我们自己不支持，不是对方的问题
+        if (err.rfind("unsupported scheme", 0) == 0) return false;  // 我们自己不支持，不是对方的问题
+        if (err.rfind("tls: https is disabled", 0) == 0) return false;
+        if (err.rfind("tls: cannot", 0) == 0) return false;             // 本地的TLS配置有问题
+        if (err.rfind("tls: certificate", 0) == 0) return false;        // 证书有问题，重试多少次都一样
         if (err.rfind("getaddrinfo:", 0) == 0)                         // 域名不存在是永久的，DNS 暂时不可用才重试
             return err.find("Temporary") != std::string::npos;
         return true;  // timeout / connect refused / reset / 响应被截断 ...
