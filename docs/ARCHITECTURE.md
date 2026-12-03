@@ -85,3 +85,13 @@ iconv to UTF-8 (invalid bytes → U+FFFD, output is always valid UTF-8) → tag-
 text (exact duplicates) and a 64-bit simhash over 4-character shingles (near duplicates).
 `documents(url_hash UNIQUE, title, body_text, charset, content_hash BINARY(32), simhash BINARY(8))`.
 Raw bytes stay in `pages` if `--mysql` is also given; `TeeSink` feeds both.
+
+## Search
+
+`Index` is built in one thread (`add`) and is read-only afterwards, so `search()` is safe to call from many
+threads. Terms: ASCII words lower-cased, CJK as overlapping character bigrams, long tokens dropped.
+Ranking: BM25 (k1=1.2, b=0.75), title terms weighted x3, IDF = ln(1 + (N-df+0.5)/(df+0.5)). AND intersects
+posting lists starting from the shortest one (binary search with monotonic cursors); OR accumulates scores in a
+hash map. Top-k uses a min-heap. File format: magic, version, doc table, term table with delta+varint postings,
+FNV-1a checksum; the loader validates every count, range, ordering and the doc-length/postings invariant, and
+allocates nothing based on unchecked numbers. `save()` writes a temp file and renames it.

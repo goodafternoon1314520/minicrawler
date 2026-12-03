@@ -27,6 +27,8 @@ design notes in `docs/` explain every decision and trade-off.
   verification on by default, SNI, redirects between http and https.
 - **Content extraction**: charset detection (BOM / header / meta / UTF-8 / GBK guess) with iconv, 
   boilerplate-free text extraction, SHA-256 and simhash fingerprints, stored in a documents table (--documents).
+- **Search**: tokenizer (words + CJK bigrams), inverted index with delta+varint serialization 
+  and checksum, BM25 ranking with a top-k heap, \mc-index` / `mc-search` tools.`
 
 ## Architecture
 
