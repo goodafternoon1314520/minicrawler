@@ -10,7 +10,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DMC_BUILD_TESTS=OFF \
 
 FROM ubuntu:24.04
 RUN apt-get update \
- && apt-get install -y --no-install-recommends libmysqlclient21 libssl3t64 ca-certificates \
+ && apt-get install -y --no-install-recommends libmysqlclient21 libssl3t64 ca-certificates libc-gconv-modules-extra\
  && rm -rf /var/lib/apt/lists/* \
  && useradd --system --no-create-home crawler
 COPY --from=build /src/build/minicrawler /usr/local/bin/minicrawler

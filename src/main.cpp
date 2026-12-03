@@ -3,15 +3,17 @@
 #include <chrono>
 #include <cmath>
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <memory>
 #include <string>
-#include <iomanip>
 
 #include "crawler/async_crawler.h"
+#include "crawler/page_sink.h"
 #include "redis/redis_client.h"
 #include "redis/redis_frontier.h"
 #include "redis/redis_politeness.h"
+#include "storage/document_store.h"
 #include "storage/mysql_db.h"
 #include "storage/mysql_store.h"
 #include "util/url.h"
@@ -22,6 +24,7 @@ namespace {
         std::string seed;
         bool mysql = false;
         bool redis = false;
+        bool documents = false;
         bool stats = false;
         bool local_limit = false;
         std::string worker_id = "w1";
@@ -32,15 +35,17 @@ namespace {
 
     void usage() {
         std::cerr << "usage: minicrawler <seed-url> [--depth N] [--max-pages N] [--delay-ms N]\n"
-                     "                              [--retries N] [--retry-base-ms N] [--retry-max-ms N] [--progress S]\n"
                      "                              [--concurrency N] [--per-host N] [--timeout S]\n"
+                     "                              [--retries N] [--retry-base-ms N] [--retry-max-ms N] [--progress S]\n"
                      "                              [--rate R] [--burst B] [--max-crawl-delay S] [--no-robots]\n"
                      "                              [--no-https] [--insecure] [--ca-file PATH]\n"
-                     "                              [--any-host] [--mysql] [--redis]\n"
+                     "                              [--any-host] [--mysql] [--documents] [--redis]\n"
                      "                              [--worker-id NAME] [--ns NAME] [--hb-ttl S] [--local-limit]\n"
                      "       minicrawler --stats [--redis]   (show task counts)\n"
-                     "  --rate R         max requests/second per host, summed over ALL processes (needs --redis to be\n"
-                     "                   shared; otherwise it is per process). 0 = off\n"
+                     "  --mysql          store raw pages in MySQL (also the queue unless --redis)\n"
+                     "  --documents      store extracted documents (title, text, fingerprints) in MySQL\n"
+                     "  --redis          use Redis as the shared task queue (multi-process crawling)\n"
+                     "  --rate R         max requests/second per host, summed over ALL processes with --redis. 0 = off\n"
                      "  --burst B        token bucket size (default 1)\n"
                      "  --no-robots      do not fetch or obey robots.txt (only for sites you own)\n"
                      "  --ca-file PATH   trust only the certificates in this PEM file (default: system CA store)\n"
@@ -82,6 +87,8 @@ namespace {
                 o.same_host_only = false;
             } else if (a == "--mysql") {
                 cli->mysql = true;
+            } else if (a == "--documents") {
+                cli->documents = true;
             } else if (a == "--redis") {
                 cli->redis = true;
             } else if (a == "--stats") {
@@ -96,7 +103,7 @@ namespace {
                 o.tls_verify = false;
             } else if (a == "--ca-file" && i + 1 < argc) {
                 o.tls_ca_file = argv[++i];
-            }else if ((a == "--worker-id" || a == "--ns") && i + 1 < argc && valid_name(argv[i + 1])) {
+            } else if ((a == "--worker-id" || a == "--ns") && i + 1 < argc && valid_name(argv[i + 1])) {
                 (a == "--worker-id" ? cli->worker_id : cli->ns) = argv[++i];
             } else if ((a == "--rate" || a == "--burst" || a == "--max-crawl-delay") && i + 1 < argc &&
                        to_double(argv[i + 1], &d)) {
@@ -116,9 +123,9 @@ namespace {
                 else if (a == "--per-host") o.max_per_host = static_cast<int>(std::max(1L, v));
                 else if (a == "--timeout") o.timeout_sec = static_cast<int>(std::max(1L, v));
                 else if (a == "--retries") o.max_retries = static_cast<int>(v);
-                else if (a == "retry-base-ms") o.retry_base_ms = static_cast<int>(v);
-                else if (a == "retry-max-ms") o.retry_max_ms = static_cast<int>(std::max(1L, v));
-                else if (a == "progress") o.progress_sec = static_cast<int>(v);
+                else if (a == "--retry-base-ms") o.retry_base_ms = static_cast<int>(v);
+                else if (a == "--retry-max-ms") o.retry_max_ms = static_cast<int>(std::max(1L, v));
+                else if (a == "--progress") o.progress_sec = static_cast<int>(v);
                 else cli->hb_ttl = static_cast<int>(std::max(1L, v));
             } else if (!a.empty() && a[0] != '-' && cli->seed.empty()) {
                 cli->seed = a;
@@ -130,7 +137,7 @@ namespace {
     }
 
     void print_counts(const mc::TaskCounts& c) {
-        std::cout << "tasks: pending=" << c.pending << "delayed=" << c.delayed << " in_progress=" << c.in_progress
+        std::cout << "tasks: pending=" << c.pending << " delayed=" << c.delayed << " in_progress=" << c.in_progress
                   << " done=" << c.done << " failed=" << c.failed << "\n";
     }
 
@@ -139,25 +146,35 @@ namespace {
 int main(int argc, char** argv) {
     Cli cli;
     if (!parse_args(argc, argv, &cli)) { usage(); return 1; }
-    if (!cli.opt.tls_verify) std::cerr << "Warning: TLS certificate verification is DISABLED\n";
+    if (!cli.opt.tls_verify) std::cerr << "warning: TLS certificate verification is DISABLED\n";
     if (cli.stats && !cli.redis) cli.mysql = true;
 
-    // ---- MySQL：页面存储（以及没有 --redis 时的任务队列）----
+    // ---- MySQL：原始页面 / 提取后的文档 / （没有 --redis 时的）任务队列 ----
     mc::Db db;
     std::unique_ptr<mc::MysqlFrontier> mysql_frontier;
-    std::unique_ptr<mc::MysqlPageSink> sink;
-    if (cli.mysql) {
+    std::unique_ptr<mc::MysqlPageSink> page_sink;
+    std::unique_ptr<mc::MysqlDocumentSink> doc_sink;
+    if (cli.mysql || cli.documents) {
         std::string err;
         if (!db.connect(mc::DbConfig::from_env(), &err)) {
             std::cerr << "mysql connect failed: " << err << "\n";
             return 2;
         }
-        if (!mc::ensure_schema(db, &err)) {
-            std::cerr << "create schema failed: " << err << "\n";
-            return 2;
+        if (cli.mysql) {
+            if (!mc::ensure_schema(db, &err)) {
+                std::cerr << "create schema failed: " << err << "\n";
+                return 2;
+            }
+            mysql_frontier = std::make_unique<mc::MysqlFrontier>(db);
+            page_sink = std::make_unique<mc::MysqlPageSink>(db);
         }
-        mysql_frontier = std::make_unique<mc::MysqlFrontier>(db);
-        sink = std::make_unique<mc::MysqlPageSink>(db);
+        if (cli.documents) {
+            if (!mc::ensure_document_schema(db, &err)) {
+                std::cerr << "create documents table failed: " << err << "\n";
+                return 2;
+            }
+            doc_sink = std::make_unique<mc::MysqlDocumentSink>(db);
+        }
     }
 
     // ---- Redis：共享任务队列（存储线程专用连接）----
@@ -216,19 +233,25 @@ int main(int argc, char** argv) {
         frontier = mysql_frontier.get();
     }
 
+    // ---- 页面的去处：原始字节和/或提取后的文档 ----
+    mc::TeeSink tee;
+    if (page_sink) tee.add(page_sink.get());
+    if (doc_sink) tee.add(doc_sink.get());
+    mc::PageSink* sink = (page_sink || doc_sink) ? &tee : nullptr;
+
     const auto t0 = std::chrono::steady_clock::now();
     // run() 期间：db 和 redis_client 只被存储线程使用；redis_policy_client 只被本线程（事件循环）使用
-    mc::AsyncCrawler crawler(cli.opt, frontier, sink.get(), pol);
+    mc::AsyncCrawler crawler(cli.opt, frontier, sink, pol);
     auto stats = crawler.run(*seed, [](const mc::PageResult& r) {
         if (r.skipped) {
-            std::cout << "[d=" << r.depth << "] SKIP " << r.url << "  (" << r.error << ")\n";
+            std::cout << "[d=" << r.depth << "] SKIP  " << r.url << "  (" << r.error << ")\n";
         } else if (r.retrying) {
-            std::cout << "[d=" << r.depth << "] RETRY " << r.url << " (" << r.error << ", attempt "
+            std::cout << "[d=" << r.depth << "] RETRY " << r.url << "  (" << r.error << ", attempt "
                       << r.attempt + 1 << ", in " << r.retry_in_ms << "ms)\n";
-        }else if (!r.error.empty()) {
-            std::cout << "[d=" << r.depth << "] ERR  " << r.url << "  (" << r.error << ")\n";
+        } else if (!r.error.empty()) {
+            std::cout << "[d=" << r.depth << "] ERR   " << r.url << "  (" << r.error << ")\n";
         } else {
-            std::cout << "[d=" << r.depth << "] " << r.status << "  " << r.url << "  (" << r.bytes << " bytes, "
+            std::cout << "[d=" << r.depth << "] " << r.status << "   " << r.url << "  (" << r.bytes << " bytes, "
                       << r.links_found << " links)\n";
         }
     });
@@ -249,6 +272,8 @@ int main(int argc, char** argv) {
     std::cout << "\n"
               << std::fixed << std::setprecision(1) << "latency: p50=" << stats.latency_p50_ms
               << "ms p95=" << stats.latency_p95_ms << "ms max=" << stats.latency_max_ms << "ms\n";
+    if (doc_sink)
+        std::cout << "documents: saved=" << doc_sink->saved() << " skipped_non_html=" << doc_sink->skipped() << "\n";
     if (redis_frontier) print_counts(redis_frontier->counts());
     else if (mysql_frontier) print_counts(mysql_frontier->counts());
 }

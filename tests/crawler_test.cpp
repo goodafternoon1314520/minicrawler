@@ -25,6 +25,17 @@ namespace {
         }
     };
 
+    struct CountingSink : mc::PageSink {
+        int calls = 0;
+        bool ok = true;
+        bool save(const mc::PageRecord&, std::string* err) override {
+            ++calls;
+            if (!ok && err)
+                *err = "sink failed";
+            return ok;
+        }
+    };
+
     struct FakeWeb {
         std::map<std::string, mc::HttpResponse> pages;
         std::vector<std::string> fetched;  // 记录真正被请求的 URL 顺序
@@ -226,4 +237,26 @@ TEST(MemoryFrontierTest, RetryComesBackAfterTheDelay) {
     EXPECT_EQ(t->depth, 1);
     EXPECT_EQ(t->attempt, 1);
     EXPECT_FALSE(f.others_active());
+}
+
+TEST(TeeSinkTest, EverySinkIsCalledEvenWhenOneFails) {
+    CountingSink a, b, c;
+    a.ok = false;
+    mc::TeeSink tee;
+    tee.add(&a);
+    tee.add(&b);
+    tee.add(&c);
+
+    std::string err;
+    EXPECT_FALSE(tee.save(mc::PageRecord{}, &err));
+    EXPECT_EQ(err, "sink failed");
+    EXPECT_EQ(a.calls, 1);
+    EXPECT_EQ(b.calls, 1);  // 前面的失败了，后面的仍然会被调用
+    EXPECT_EQ(c.calls, 1);
+}
+
+TEST(TeeSinkTest, EmptyTeeSucceeds) {
+    mc::TeeSink tee;
+    std::string err;
+    EXPECT_TRUE(tee.save(mc::PageRecord{}, &err));
 }

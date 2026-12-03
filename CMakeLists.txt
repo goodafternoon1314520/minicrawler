@@ -41,6 +41,10 @@ add_library(mc_core
         src/redis/redis_client.cpp
         src/redis/redis_frontier.cpp
         src/redis/redis_politeness.cpp
+        src/text/charset.cpp
+        src/text/html_text.cpp
+        src/text/fingerprint.cpp
+        src/text/document.cpp
 )
 target_include_directories(mc_core PUBLIC src)
 target_link_libraries(mc_core PUBLIC Threads::Threads OpenSSL::SSL OpenSSL::Crypto)
@@ -52,11 +56,14 @@ pkg_check_modules(MYSQL REQUIRED IMPORTED_TARGET mysqlclient)
 add_library(mc_storage
     src/storage/mysql_db.cpp
     src/storage/mysql_store.cpp
+    src/storage/document_store.cpp
 )
 target_link_libraries(mc_storage PUBLIC mc_core PkgConfig::MYSQL)
 
 add_executable(minicrawler src/main.cpp)
+add_executable(mc-extract src/tools/extract.cpp)
 target_link_libraries(minicrawler PRIVATE mc_core mc_storage)
+target_link_libraries(mc-extract PRIVATE mc_core)
 
 # 测试
 if (MC_BUILD_TESTS)

@@ -76,3 +76,12 @@ while `SSL_pending() > 0`, because decrypted bytes can sit inside OpenSSL while 
 and epoll will never wake us for them. A server that closes without `close_notify` is treated as end
 of response (`SSL_OP_IGNORE_UNEXPECTED_EOF`); truncation is detected by the HTTP layer
 (`Content-Length` / chunked framing). Certificate problems are permanent failures and are never retried.
+
+## Content pipeline
+
+`MysqlDocumentSink` is a `PageSink`, so it runs on the storage thread: charset detection →
+iconv to UTF-8 (invalid bytes → U+FFFD, output is always valid UTF-8) → tag-based text extraction
+(script/style/nav/footer/aside removed, entities decoded, whitespace collapsed) → SHA-256 of the
+text (exact duplicates) and a 64-bit simhash over 4-character shingles (near duplicates).
+`documents(url_hash UNIQUE, title, body_text, charset, content_hash BINARY(32), simhash BINARY(8))`.
+Raw bytes stay in `pages` if `--mysql` is also given; `TeeSink` feeds both.

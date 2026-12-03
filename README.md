@@ -25,6 +25,8 @@ design notes in `docs/` explain every decision and trade-off.
   Redis/MySQL, run under ASan, UBSan and TSan in CI.
 - **HTTPS**: non-blocking TLS inside the epoll loop (OpenSSL), certificate chain and host name 
   verification on by default, SNI, redirects between http and https.
+- **Content extraction**: charset detection (BOM / header / meta / UTF-8 / GBK guess) with iconv, 
+  boilerplate-free text extraction, SHA-256 and simhash fingerprints, stored in a documents table (--documents).
 
 ## Architecture
 
@@ -109,6 +111,7 @@ docker compose down -v          # also wipes the dedup set, so the next run craw
 | `--ca-file Path`| | |
 | `--insecure`| | |
 | `--no-https`| | |
+| `--documents`| | |
 
 Environment: `MC_DB_HOST MC_DB_PORT MC_DB_USER MC_DB_PASS MC_DB_NAME`,
 `MC_REDIS_HOST MC_REDIS_PORT MC_REDIS_PASS`. Credentials are never taken from the command line.

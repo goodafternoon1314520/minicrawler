@@ -27,7 +27,16 @@ LOG_STATUS = os.environ.get("LOG_STATUS") == "1"
 
 lock = threading.Lock()
 hits = {}
+GBK = os.environ.get("GBK") == "1"
+RICH = os.environ.get("RICH") == "1" or GBK
 
+def html_page(title, body):
+    """带导航和页脚噪音的中文页面：GBK=1时整页用GBK编码，头和meta都声明gbk"""
+    doc = (f"<html><head><title>{title}</title></head><body><nav>首页 | 新闻 | 关于</nav>"
+        f"<h1>{title}</h1>{body}<footer>版权所有 &copy; 示例站点</footer></body></html>")
+    if GBK:
+        return doc.replace("<head>", '<head><meta charset="gbk">').encode("gbk"), "text/html; charset=gbk"
+    return doc.encode("utf-8"), "text/html; charset=utf-8"
 
 class Handler(BaseHTTPRequestHandler):
     def reply(self, status, data, ctype="text/html", extra=None):
@@ -64,10 +73,20 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(503, b"busy", extra=extra)
 
         if self.path == "/":
-            links = "".join(f'<a href="/p/{i}">p{i}</a>\n' for i in range(1, N + 1))
-            self.reply(200, f"<html><body>{links}</body></html>".encode())
+            if RICH:
+                links = "".join(f'<a href="/p/{i}">第{i}页</a>\n' for i in range(1, N + 1))
+                data, ctype = html_page("示例站点首页", f"<p>欢迎来到示例站点。</p>{links}")
+                self.reply(200, data, ctype)
+            else:
+                links = "".join(f'<a href="/p/{i}">p{i}</a>\n' for i in range(1, N + 1))
+                self.reply(200, f"<html><body>{links}</body></html>".encode())
         elif self.path.startswith("/p/"):
-            self.reply(200, f"<html><body>page {self.path}</body></html>".encode())
+            if RICH:
+                n = self.path[3:]
+                data, ctype = html_page(f"第{n}页", f"<p>这是第 {n} 页的正文。&amp; 更多内容。</p>")
+                self.reply(200, data, ctype)
+            else:
+                self.reply(200, f"<html><body>page {self.path}</body></html>".encode())
         else:
             self.reply(404, b"not found")
 
