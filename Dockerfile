@@ -14,5 +14,8 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --system --no-create-home crawler
 COPY --from=build /src/build/minicrawler /usr/local/bin/minicrawler
+COPY --from=build /src/build/mc-index /usr/local/bin/mc-index
+COPY --from=build /src/build/mc-search /usr/local/bin/mc-search
+COPY --from=build /src/build/mc-server /usr/local/bin/mc-server
 USER crawler
 ENTRYPOINT ["minicrawler"]

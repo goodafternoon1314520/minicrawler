@@ -6,6 +6,12 @@
 
 namespace mc {
 
+    struct Token {
+        std::string term;
+        size_t begin = 0;           // 在原文里的字节偏移，区间[begin, end]
+        size_t end = 0;
+    };
+
 // 词的最大字节数。更长的"词"（base64 串、哈希、粘在一起的 URL）直接丢弃，不进索引。
     constexpr size_t kMaxTermBytes = 64;
 
@@ -17,5 +23,6 @@ namespace mc {
 //  - 标点、符号、表情、空白：分隔符，同时会截断 CJK 的连续段（"你好，世界" 不会产生 "好世"）。
 // 结果保留出现顺序和重复。
     std::vector<std::string> tokenize(std::string_view text);
+    std::vector<Token> tokenize_spans(std::string_view text);
 
 }  // namespace mc

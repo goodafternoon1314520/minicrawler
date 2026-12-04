@@ -29,6 +29,20 @@ design notes in `docs/` explain every decision and trade-off.
   boilerplate-free text extraction, SHA-256 and simhash fingerprints, stored in a documents table (--documents).
 - **Search**: tokenizer (words + CJK bigrams), inverted index with delta+varint serialization 
   and checksum, BM25 ranking with a top-k heap, \mc-index` / `mc-search` tools.`
+- **Search server**: epoll front end + worker pool, defensive HTTP request parser (bare LF / folding / body
+  smuggling rejected), bounded queue with 503 back-pressure, per-phase timeouts (slowloris), lingering close,
+  hot index reload on SIGHUP (atomic `shared_ptr` swap, old index kept on failure), JSON API with escaped output,
+  highlighted snippets, graceful shutdown.
+
+### Search
+
+  ./build/mc-index --out index.bin --from-mysql          # or --from-dir DIR
+  ./build/mc-server --index index.bin --mysql-text --port 8080
+  curl 'http://127.0.0.1:8080/search?q=hello&k=5&mode=or'
+  kill -HUP $(pgrep mc-server)                            # reload index.bin without dropping requests
+
+Endpoints: `/search?q=&k=&mode=and|or&snippets=0|1`, `/health`, `/stats`, `/` (demo page).
+No authentication and no TLS: bind to localhost or put a reverse proxy in front.
 
 ## Architecture
 

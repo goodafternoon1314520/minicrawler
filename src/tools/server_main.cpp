@@ -1,0 +1,131 @@
+// 用法: mc-server --index FILE [--port N] [--bind ADDR] [--workers N] [--queue N] [--max-conn N]
+//                 [--text-dir DIR | --mysql-text] [--header-timeout-ms N] [--max-k N]
+//   --text-dir     用于摘要：读取 file:// URL 对应的文件（只允许 DIR 之内）。配合 mc-index --from-dir 使用
+//   --mysql-text   用于摘要：从 MySQL 的 documents 表取正文（需要 MC_DB_* 环境变量）
+//   SIGHUP 重新加载索引文件；SIGINT / SIGTERM 优雅退出
+#include <pthread.h>
+#include <signal.h>
+
+#include <atomic>
+#include <cstdlib>
+#include <iostream>
+#include <memory>
+#include <string>
+#include <thread>
+
+#include "search/index.h"
+#include "search/text_source.h"
+#include "server/search_server.h"
+#include "storage/mysql_db.h"
+#include "storage/mysql_text_source.h"
+
+namespace {
+
+    void usage() {
+        std::cerr << "usage: mc-server --index FILE [--port N] [--bind ADDR] [--workers N] [--queue N] [--max-conn N]\n"
+                     "                 [--text-dir DIR | --mysql-text] [--header-timeout-ms N] [--max-k N]\n";
+    }
+
+    bool to_long(const char* s, long* out) {
+        char* end = nullptr;
+        const long v = std::strtol(s, &end, 10);
+        if (*s == '\0' || *end != '\0') return false;
+        *out = v;
+        return true;
+    }
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    // 必须在创建任何线程之前屏蔽这几个信号：线程继承屏蔽状态，之后由专门的信号线程用 sigtimedwait 接收。
+    // 否则默认动作（终止进程）会在任意一个线程里触发，优雅关闭和热加载都无从谈起。
+    sigset_t sigs;
+    sigemptyset(&sigs);
+    sigaddset(&sigs, SIGHUP);
+    sigaddset(&sigs, SIGINT);
+    sigaddset(&sigs, SIGTERM);
+    pthread_sigmask(SIG_BLOCK, &sigs, nullptr);
+
+    std::string index_path, text_dir;
+    bool mysql_text = false;
+    mc::ServerOptions opt;
+    for (int i = 1; i < argc; ++i) {
+        const std::string a = argv[i];
+        long v = 0;
+        if (a == "--index" && i + 1 < argc) index_path = argv[++i];
+        else if (a == "--bind" && i + 1 < argc) opt.bind_addr = argv[++i];
+        else if (a == "--text-dir" && i + 1 < argc) text_dir = argv[++i];
+        else if (a == "--mysql-text") mysql_text = true;
+        else if ((a == "--port" || a == "--workers" || a == "--queue" || a == "--max-conn" ||
+                  a == "--header-timeout-ms" || a == "--max-k") && i + 1 < argc && to_long(argv[i + 1], &v) && v >= 0) {
+            ++i;
+            if (a == "--port") opt.port = static_cast<int>(v);
+            else if (a == "--workers") opt.workers = static_cast<int>(std::max(1L, v));
+            else if (a == "--queue") opt.max_queue = static_cast<size_t>(std::max(1L, v));
+            else if (a == "--max-conn") opt.max_connections = static_cast<size_t>(std::max(1L, v));
+            else if (a == "--header-timeout-ms") opt.header_timeout_ms = static_cast<int>(std::max(1L, v));
+            else opt.api.max_k = static_cast<size_t>(std::max(1L, v));
+        } else {
+            usage();
+            return 1;
+        }
+    }
+    if (index_path.empty() || (mysql_text && !text_dir.empty())) {
+        usage();
+        return 1;
+    }
+
+    // 加载索引。热加载时用同一个函数（它在加载线程里执行）
+    auto loader = [index_path](std::shared_ptr<const mc::Index>* out, std::string* err) {
+        auto idx = std::make_shared<mc::Index>();
+        if (!mc::Index::load(index_path, idx.get(), err)) return false;
+        *out = idx;
+        return true;
+    };
+    std::shared_ptr<const mc::Index> index;
+    std::string err;
+    if (!loader(&index, &err)) {
+        std::cerr << "cannot load " << index_path << ": " << err << "\n";
+        return 2;
+    }
+
+    mc::SearchServer::TextSourceFactory factory;
+    if (mysql_text) {
+        const mc::DbConfig cfg = mc::DbConfig::from_env();
+        factory = [cfg]() -> std::unique_ptr<mc::TextSource> { return std::make_unique<mc::MysqlTextSource>(cfg); };
+    } else if (!text_dir.empty()) {
+        factory = [text_dir]() -> std::unique_ptr<mc::TextSource> { return std::make_unique<mc::DirTextSource>(text_dir); };
+    }
+
+    mc::SearchServer server(opt, index, loader, factory);
+    if (!server.start(&err)) {
+        std::cerr << "cannot start: " << err << "\n";
+        return 2;
+    }
+    std::cerr << "listening on " << opt.bind_addr << ":" << server.port() << " (" << index->num_docs()
+              << " documents, " << opt.workers << " workers)\n";
+
+    std::atomic<bool> quit{false};
+    std::thread signal_thread([&] {
+        while (!quit) {
+            timespec ts{0, 200 * 1000 * 1000};  // 每 200ms 醒来看一眼 quit
+            const int s = sigtimedwait(&sigs, nullptr, &ts);
+            if (s == SIGHUP) {
+                std::cerr << "SIGHUP: reloading index\n";
+                server.request_reload();
+            } else if (s == SIGINT || s == SIGTERM) {
+                std::cerr << "shutting down\n";
+                server.stop();
+            }
+        }
+    });
+
+    server.run();
+    quit = true;
+    signal_thread.join();
+
+    const mc::ServerStats& st = server.stats();
+    std::cerr << "served " << st.requests.load() << " requests (" << st.by_class[2].load() << " 2xx, "
+              << st.by_class[4].load() << " 4xx, " << st.by_class[5].load() << " 5xx), "
+              << st.rejected_busy.load() << " rejected as busy\n";
+}

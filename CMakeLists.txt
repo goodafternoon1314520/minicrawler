@@ -47,6 +47,14 @@ add_library(mc_core
         src/text/document.cpp
         src/search/tokenizer.cpp
         src/search/index.cpp
+        src/search/snippet.cpp
+        src/search/text_source.cpp
+        src/server/url_codec.cpp
+        src/server/http_parser.cpp
+        src/server/http_reply.cpp
+        src/server/json.cpp
+        src/server/search_api.cpp
+        src/server/search_server.cpp
 )
 target_include_directories(mc_core PUBLIC src)
 target_link_libraries(mc_core PUBLIC Threads::Threads OpenSSL::SSL OpenSSL::Crypto)
@@ -59,6 +67,7 @@ add_library(mc_storage
     src/storage/mysql_db.cpp
     src/storage/mysql_store.cpp
     src/storage/document_store.cpp
+    src/storage/mysql_text_source.cpp
 )
 target_link_libraries(mc_storage PUBLIC mc_core PkgConfig::MYSQL)
 
@@ -66,10 +75,12 @@ add_executable(minicrawler src/main.cpp)
 add_executable(mc-extract src/tools/extract.cpp)
 add_executable(mc-search src/tools/search_tool.cpp)
 add_executable(mc-index src/tools/index_tool.cpp)
+add_executable(mc-server src/tools/server_main.cpp)
 target_link_libraries(minicrawler PRIVATE mc_core mc_storage)
 target_link_libraries(mc-extract PRIVATE mc_core)
 target_link_libraries(mc-search PRIVATE mc_core)
 target_link_libraries(mc-index PRIVATE mc_core mc_storage)
+target_link_libraries(mc-server PRIVATE mc_core mc_storage)
 
 # 测试
 if (MC_BUILD_TESTS)

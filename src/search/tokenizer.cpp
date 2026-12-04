@@ -92,59 +92,67 @@ namespace mc {
         }
 
 // 把码点流变成词。两个状态：正在拼的一个"字母词"，和正在进行的一段 CJK。
+// 每个词记下它在原文里的起止字节偏移（折叠之后字节数可能变，所以偏移用原文的）。
         class Splitter {
         public:
-            explicit Splitter(std::vector<std::string>* out) : out_(out) {}
+            explicit Splitter(std::vector<Token>* out) : out_(out) {}
 
             void sep() {
                 end_word();
                 end_cjk();
             }
-            void word(uint32_t cp) {
+            void word(uint32_t cp, size_t b, size_t e) {
                 end_cjk();
                 if (overflow_) return;
+                if (word_.empty()) word_begin_ = b;
                 append_utf8(&word_, cp);
+                word_end_ = e;
                 if (word_.size() > kMaxTermBytes) {  // 太长：不再累积，整个词最后丢弃（不让一个巨大的 base64 串吃光内存）
                     overflow_ = true;
                     word_.clear();
                 }
             }
-            void cjk(uint32_t cp) {
+            void cjk(uint32_t cp, size_t b, size_t e) {
                 end_word();
                 std::string c;
                 append_utf8(&c, cp);
-                if (cjk_run_ >= 1) out_->push_back(prev_ + c);  // 和上一个字符组成二元组
+                if (cjk_run_ >= 1) out_->push_back(Token{prev_ + c, prev_begin_, e});  // 和上一个字符组成二元组
                 prev_ = std::move(c);
+                prev_begin_ = b;
+                prev_end_ = e;
                 ++cjk_run_;
             }
             void finish() { sep(); }
 
         private:
             void end_word() {
-                if (!word_.empty() && !overflow_) out_->push_back(std::move(word_));
+                if (!word_.empty() && !overflow_) out_->push_back(Token{std::move(word_), word_begin_, word_end_});
                 word_.clear();
                 overflow_ = false;
             }
             void end_cjk() {
-                if (cjk_run_ == 1) out_->push_back(prev_);  // 孤立的单个 CJK 字符本身就是一个词
+                if (cjk_run_ == 1) out_->push_back(Token{prev_, prev_begin_, prev_end_});  // 孤立的单个 CJK 字符本身就是一个词
                 prev_.clear();
                 cjk_run_ = 0;
             }
 
-            std::vector<std::string>* out_;
+            std::vector<Token>* out_;
             std::string word_;
+            size_t word_begin_ = 0, word_end_ = 0;
             bool overflow_ = false;
             std::string prev_;
+            size_t prev_begin_ = 0, prev_end_ = 0;
             size_t cjk_run_ = 0;
         };
 
     }  // namespace
 
-    std::vector<std::string> tokenize(std::string_view text) {
-        std::vector<std::string> out;
+    std::vector<Token> tokenize_spans(std::string_view text) {
+        std::vector<Token> out;
         Splitter sp(&out);
         size_t i = 0;
         while (i < text.size()) {
+            const size_t b = i;
             const Decoded d = decode(text, i);
             i += d.len;
             if (!d.valid) {
@@ -154,11 +162,19 @@ namespace mc {
             const Cls c = classify(d.cp);
             switch (c.kind) {
                 case Kind::kSep: sp.sep(); break;
-                case Kind::kWord: sp.word(c.cp); break;
-                case Kind::kCjk: sp.cjk(c.cp); break;
+                case Kind::kWord: sp.word(c.cp, b, i); break;
+                case Kind::kCjk: sp.cjk(c.cp, b, i); break;
             }
         }
         sp.finish();
+        return out;
+    }
+
+    std::vector<std::string> tokenize(std::string_view text) {
+        std::vector<Token> toks = tokenize_spans(text);
+        std::vector<std::string> out;
+        out.reserve(toks.size());
+        for (Token& t : toks) out.push_back(std::move(t.term));
         return out;
     }
 

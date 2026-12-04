@@ -95,3 +95,16 @@ posting lists starting from the shortest one (binary search with monotonic curso
 hash map. Top-k uses a min-heap. File format: magic, version, doc table, term table with delta+varint postings,
 FNV-1a checksum; the loader validates every count, range, ordering and the doc-length/postings invariant, and
 allocates nothing based on unchecked numbers. `save()` writes a temp file and renames it.
+
+## Search server
+
+Event loop thread owns all connections (reading → working → writing → lingering). `/health`, `/stats` and the
+demo page are answered inline; `/search` goes to a bounded job queue (full → 503 + Retry-After) served by N worker
+threads, each with its own `TextSource` (own MySQL connection). Workers hand finished responses back through a
+queue + eventfd; completions are keyed by connection id, never by fd (an fd number can be reused by another
+connection while a job is running). Every request takes a `shared_ptr<const Index>` snapshot at the start, so a
+reload (separate thread; SIGHUP → `request_reload()`) swaps the pointer without disturbing running queries.
+Signals are blocked in every thread and received by one dedicated sigtimedwait thread. After a response is
+written the server `shutdown(SHUT_WR)`s and drains what the client still sends (up to 64 KB / 1 s) before closing,
+so early error replies (414/431) are not destroyed by a TCP RST. On fd exhaustion a spare fd is released to accept
+and drop one connection instead of spinning on a readable listen socket.

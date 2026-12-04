@@ -248,4 +248,6 @@ namespace mc {
         return true;
     }
 
+    size_t utf8_sequence_length(const unsigned char* p, size_t left) { return utf8_seq_len(p, left); }
+
 }  // namespace mc
