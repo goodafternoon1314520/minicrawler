@@ -15,6 +15,7 @@ namespace mc {
         size_t k = 10;
         QueryMode mode = QueryMode::kAnd;
         bool snippets = true;
+        bool proximity = true;              // 邻近度加分：prox=0可以关掉，对比排序效果用
     };
 
     struct ApiLimits {

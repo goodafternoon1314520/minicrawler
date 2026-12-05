@@ -27,8 +27,8 @@ design notes in `docs/` explain every decision and trade-off.
   verification on by default, SNI, redirects between http and https.
 - **Content extraction**: charset detection (BOM / header / meta / UTF-8 / GBK guess) with iconv, 
   boilerplate-free text extraction, SHA-256 and simhash fingerprints, stored in a documents table (--documents).
-- **Search**: tokenizer (words + CJK bigrams), inverted index with delta+varint serialization 
-  and checksum, BM25 ranking with a top-k heap, \mc-index` / `mc-search` tools.`
+- **Search**: tokenizer (words + CJK bigrams), positional inverted index (delta+varint, checksummed, v1 files still
+  load), BM25 ranking with a top-k heap, **phrase queries** (`"inverted index"`), **proximity bonus**, `mc-index` / `mc-search` tools.
 - **Search server**: epoll front end + worker pool, defensive HTTP request parser (bare LF / folding / body
   smuggling rejected), bounded queue with 503 back-pressure, per-phase timeouts (slowloris), lingering close,
   hot index reload on SIGHUP (atomic `shared_ptr` swap, old index kept on failure), JSON API with escaped output,

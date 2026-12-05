@@ -3,6 +3,7 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#include <cstdint>
 
 namespace mc {
 
@@ -10,6 +11,12 @@ namespace mc {
         std::string term;
         size_t begin = 0;           // 在原文里的字节偏移，区间[begin, end]
         size_t end = 0;
+        bool cjk = false;           // 是不是CJK二元组或孤立的CJK字符
+    };
+
+    struct PosToken {
+        std::string term;
+        uint32_t pos = 0;          // 位置：严格递增，不是字节偏移，布局规划见下
     };
 
 // 词的最大字节数。更长的"词"（base64 串、哈希、粘在一起的 URL）直接丢弃，不进索引。
@@ -23,6 +30,14 @@ namespace mc {
 //  - 标点、符号、表情、空白：分隔符，同时会截断 CJK 的连续段（"你好，世界" 不会产生 "好世"）。
 // 结果保留出现顺序和重复。
     std::vector<std::string> tokenize(std::string_view text);
+
     std::vector<Token> tokenize_spans(std::string_view text);
+
+    // 和 tokenize() 切法完全一致，但每个词带着它的位置：
+//  - 普通的相邻两个词，位置相差 1（中间的标点、空白不占位）；
+//  - 同一段 CJK 里相邻的二元组，位置相差 1（它们在原文里本来就是连着的）；
+//  - 一段 CJK 之后紧跟的下一个词，位置相差 2：留一个空位，这样"东京 京都"里的两个词不会被当成"东京都"。
+// 查询和文档用同一个函数，所以短语的"相对偏移"和文档里的布局天然一致。
+    std::vector<PosToken> tokenize_positions(std::string_view text);
 
 }  // namespace mc

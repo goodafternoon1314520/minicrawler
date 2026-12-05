@@ -59,6 +59,16 @@ namespace mc {
                 return false;
             }
         }
+        if (const std::string* s = req.param("prox")) {
+            if (*s == "1")
+                p.proximity = true;
+            else if (*s == "0")
+                p.proximity = false;
+            else {
+                *error = "prox must be 0 or 1";
+                return false;
+            }
+        }
         *out = std::move(p);
         return true;
     }
@@ -66,7 +76,7 @@ namespace mc {
     std::string render_search_json(const Index& idx, TextSource* texts, const SearchParams& p, const ApiLimits& lim,
                                    uint64_t* took_us) {
         const auto t0 = std::chrono::steady_clock::now();
-        const SearchResult r = idx.search(p.q, p.k, p.mode);
+        const SearchResult r = idx.search(p.q, p.k, p.mode, p.proximity);
         const uint64_t took = static_cast<uint64_t>(
                 std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - t0).count());
         if (took_us) *took_us = took;
@@ -79,6 +89,9 @@ namespace mc {
         out += (p.mode == QueryMode::kAnd) ? "and" : "or";
         out += "\",\"k\":" + std::to_string(p.k);
         out += ",\"total\":" + std::to_string(r.total);
+        if (r.degraded)
+            out += ",\"warning\":\"phrase queries are not supported by this index (rebuild it with mc-index); "
+                   "phrases were treated as plain terms\"";
         out += ",\"took_us\":" + std::to_string(took);
         out += ",\"results\":[";
 

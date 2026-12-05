@@ -116,7 +116,7 @@ namespace mc {
                 end_word();
                 std::string c;
                 append_utf8(&c, cp);
-                if (cjk_run_ >= 1) out_->push_back(Token{prev_ + c, prev_begin_, e});  // 和上一个字符组成二元组
+                if (cjk_run_ >= 1) out_->push_back(Token{prev_ + c, prev_begin_, e, true});  // 和上一个字符组成二元组
                 prev_ = std::move(c);
                 prev_begin_ = b;
                 prev_end_ = e;
@@ -131,7 +131,7 @@ namespace mc {
                 overflow_ = false;
             }
             void end_cjk() {
-                if (cjk_run_ == 1) out_->push_back(Token{prev_, prev_begin_, prev_end_});  // 孤立的单个 CJK 字符本身就是一个词
+                if (cjk_run_ == 1) out_->push_back(Token{prev_, prev_begin_, prev_end_, true});  // 孤立的单个 CJK 字符本身就是一个词
                 prev_.clear();
                 cjk_run_ = 0;
             }
@@ -175,6 +175,21 @@ namespace mc {
         std::vector<std::string> out;
         out.reserve(toks.size());
         for (Token& t : toks) out.push_back(std::move(t.term));
+        return out;
+    }
+
+    std::vector<PosToken> tokenize_positions(std::string_view text) {
+        const std::vector<Token> toks = tokenize_spans(text);
+        std::vector<PosToken> out;
+        out.reserve(toks.size());
+        uint32_t pos = 0;
+        for (size_t i = 0; i < toks.size(); ++i) {
+            if (i > 0) {
+                if (toks[i].begin < toks[i - 1].end) pos += 1;      // 重叠：同一段CJK里相邻的二元组
+                else pos += toks[i - 1].cjk ? 2 : 1;                // 不重叠：CJK段结束后留一个空位
+            }
+            out.push_back(PosToken(toks[i].term, pos));
+        }
         return out;
     }
 

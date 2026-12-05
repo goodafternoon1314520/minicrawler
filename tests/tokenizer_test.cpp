@@ -8,6 +8,14 @@
 
 using mc::tokenize;
 using V = std::vector<std::string>;
+using PV = std::vector<std::pair<std::string, uint32_t>>;
+
+static PV TP(const std::string& s) {
+    PV out;
+    for (const auto& t : mc::tokenize_positions(s))
+        out.emplace_back(t.term, t.pos);
+    return out;
+}
 
 TEST(TokenizerTest, EnglishWordsAreLowercased) {
     EXPECT_EQ(tokenize("Hello, World! 42"), (V{"hello", "world", "42"}));
@@ -76,5 +84,39 @@ TEST(TokenizerTest, RandomBytesNeverBreakTheInvariants) {
         EXPECT_FALSE(t.empty());
         EXPECT_LE(t.size(), mc::kMaxTermBytes);
         EXPECT_TRUE(mc::is_valid_utf8(t));
+    }
+}
+
+TEST(TokenizerPositionsTest, WordsAreConsecutiveAndPunctuationTakesNoSlot) {
+    EXPECT_EQ(TP("a b, c!"), (PV{{"a", 0}, {"b", 1}, {"c", 2}}));
+}
+
+TEST(TokenizerPositionsTest, CjkRunsAreContiguousAndFollowedByAGap) {
+    EXPECT_EQ(TP("搜索引擎"), (PV{{"搜索", 0}, {"索引", 1}, {"引擎", 2}}));
+    EXPECT_EQ(TP("东京都"), (PV{{"东京", 0}, {"京都", 1}}));
+    EXPECT_EQ(TP("东京 京都"), (PV{{"东京", 0}, {"京都", 2}}));  // 两段汉字：不相邻
+    EXPECT_EQ(TP("东京，京都"), (PV{{"东京", 0}, {"京都", 2}}));
+    EXPECT_EQ(TP("hello世界world"), (PV{{"hello", 0}, {"世界", 1}, {"world", 3}}));
+    EXPECT_EQ(TP("a中b"), (PV{{"a", 0}, {"中", 1}, {"b", 3}}));
+    EXPECT_TRUE(TP("").empty());
+}
+
+TEST(TokenizerPositionsTest, PositionsMatchTokenizeAndStrictlyIncrease) {
+    const char* pieces[] = {"东", "京", "都", " ", "，", "hello", "World", "a", "1", "😀", "\xFF", "é"};
+    uint32_t seed = 99;
+    for (int iter = 0; iter < 500; ++iter) {
+        std::string s;
+        seed = seed * 1664525u + 1013904223u;
+        for (uint32_t i = 0, n = (seed >> 24) % 60; i < n; ++i) {
+            seed = seed * 1664525u + 1013904223u;
+            s += pieces[(seed >> 16) % 12];
+        }
+        const auto pos = mc::tokenize_positions(s);
+        const auto terms = mc::tokenize(s);
+        ASSERT_EQ(pos.size(), terms.size());
+        for (size_t i = 0; i < pos.size(); ++i) {
+            EXPECT_EQ(pos[i].term, terms[i]);
+            if (i > 0) EXPECT_GT(pos[i].pos, pos[i - 1].pos);
+        }
     }
 }

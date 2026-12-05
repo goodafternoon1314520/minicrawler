@@ -83,6 +83,37 @@ namespace {
         return ok;
     }
 
+    // 手工拼的版本 1 文件：两篇文档 "inverted index" 和 "index inverted"，没有位置信息
+    std::string v1_bytes() {
+        ByteWriter w;
+        w.bytes(header(1));
+        w.varint(2);
+        w.str("a"); w.str(""); w.varint(2);
+        w.str("b"); w.str(""); w.varint(2);
+        w.varint(2);
+        w.str("index");    w.varint(2); w.varint(0); w.varint(1); w.varint(1); w.varint(1);
+        w.str("inverted"); w.varint(2); w.varint(0); w.varint(1); w.varint(1); w.varint(1);
+        return seal(w.take());
+    }
+
+// 一篇文档、一个词、一个出现记录的版本 2 文件，用来逐项破坏
+    struct Craft2 {
+        uint64_t doc_len = 1, body_start = 0, tf = 1, npos = 1;
+        std::vector<uint64_t> pos_deltas{0};  // 第一个是位置本身，之后是差值
+        std::string build() const {
+            ByteWriter w;
+            w.bytes(header(2));
+            w.varint(1);
+            w.str("u"); w.str("t"); w.varint(doc_len); w.varint(body_start);
+            w.varint(1);
+            w.str("a"); w.varint(1);
+            w.varint(0); w.varint(tf);
+            w.varint(npos);
+            for (uint64_t d : pos_deltas) w.varint(d);
+            return seal(w.take());
+        }
+    };
+
 }  // namespace
 
 TEST(IndexIoTest, RoundTripKeepsEverythingAndIsCanonical) {
@@ -172,7 +203,7 @@ TEST(IndexIoTest, StructuralValidationBehindAValidChecksum) {
     }
     {
         ByteWriter w;
-        w.bytes(header(2));
+        w.bytes(header(3));
         w.varint(0);
         w.varint(0);
         EXPECT_FALSE(loads(seal(w.take()), &err));
@@ -246,5 +277,127 @@ TEST(IndexIoTest, RandomBodiesWithAValidChecksumNeverCrash) {
         Index out;
         std::string err;
         if (Index::deserialize(seal(w.take()), &out, &err)) out.search("a b", 5);  // 万一解析成功了，搜索也不能崩
+    }
+}
+
+TEST(IndexIoTest, Version1FilesStillLoadButHaveNoPositions) {
+    const std::string bytes = v1_bytes();
+    Index idx;
+    std::string err;
+    ASSERT_TRUE(Index::deserialize(bytes, &idx, &err)) << err;
+    EXPECT_FALSE(idx.has_positions());
+
+    EXPECT_EQ(idx.search("inverted index", 10).total, 2u);
+    EXPECT_FALSE(idx.search("inverted index", 10).degraded);
+
+    const auto r = idx.search("\"inverted index\"", 10);  // 短语降级成两个词的 AND：两篇都命中
+    EXPECT_TRUE(r.degraded);
+    EXPECT_EQ(r.total, 2u);
+
+    EXPECT_EQ(idx.serialize(), bytes);  // 原样写回版本 1，不会悄悄变成残缺的版本 2
+    EXPECT_THROW(idx.add("c", "", "x"), std::logic_error);
+}
+
+TEST(IndexIoTest, NewIndexesAreVersion2AndKeepPhraseAndProximityResults) {
+    const Index a = sample();
+    const std::string bytes = a.serialize();
+    EXPECT_EQ(static_cast<unsigned char>(bytes[4]), 2u);  // 魔数之后的版本号（小端）
+
+    Index b;
+    std::string err;
+    ASSERT_TRUE(Index::deserialize(bytes, &b, &err)) << err;
+    EXPECT_TRUE(b.has_positions());
+    for (const char* q : {"\"w1 w2\"", "\"搜索引擎 数据库\"", "\"搜索引擎\"", "w1 w2 w3", "\"w3 w4\" w5", "标题 title3"}) {
+        for (auto mode : {mc::QueryMode::kAnd, mc::QueryMode::kOr}) {
+            for (bool prox : {true, false}) {
+                const auto ra = a.search(q, 8, mode, prox);
+                const auto rb = b.search(q, 8, mode, prox);
+                EXPECT_EQ(ra.total, rb.total) << q;
+                ASSERT_EQ(ra.hits.size(), rb.hits.size()) << q;
+                for (size_t i = 0; i < ra.hits.size(); ++i) {
+                    EXPECT_EQ(ra.hits[i].doc, rb.hits[i].doc);
+                    EXPECT_DOUBLE_EQ(ra.hits[i].score, rb.hits[i].score);
+                }
+            }
+        }
+    }
+}
+
+TEST(IndexIoTest, PositionalStructureIsValidatedBehindAValidChecksum) {
+    std::string err;
+    EXPECT_TRUE(loads(Craft2{}.build(), &err)) << err;  // 先确认手工拼的文件本身是合法的
+
+    {
+        Craft2 c;  // 标题里的一次出现算 3：位置 0 落在标题区（正文从 130 开始），所以词频必须是 3
+        c.body_start = 130;
+        c.tf = 3;
+        c.doc_len = 3;
+        EXPECT_TRUE(loads(c.build(), &err)) << err;
+        c.tf = 1;  // 词频和位置对不上
+        c.doc_len = 1;
+        EXPECT_FALSE(loads(c.build(), &err));
+        EXPECT_NE(err.find("does not match"), std::string::npos) << err;
+    }
+    {
+        Craft2 c;
+        c.body_start = 5;  // 非零但不可能由 add() 产生
+        EXPECT_FALSE(loads(c.build(), &err));
+        EXPECT_NE(err.find("body offset"), std::string::npos) << err;
+    }
+    {
+        Craft2 c;
+        c.npos = 0;
+        c.pos_deltas = {};
+        EXPECT_FALSE(loads(c.build(), &err));
+        EXPECT_NE(err.find("position count"), std::string::npos) << err;
+    }
+    {
+        Craft2 c;  // 位置数比词频还多
+        c.npos = 2;
+        c.pos_deltas = {0, 1};
+        EXPECT_FALSE(loads(c.build(), &err));
+    }
+    {
+        Craft2 c;  // 位置没有严格递增
+        c.tf = c.doc_len = c.npos = 2;
+        c.pos_deltas = {5, 0};
+        EXPECT_FALSE(loads(c.build(), &err));
+        EXPECT_NE(err.find("strictly"), std::string::npos) << err;
+    }
+    {
+        Craft2 c;  // 位置超出 32 位
+        c.tf = c.doc_len = c.npos = 2;
+        c.pos_deltas = {0xFFFFFFFFull, 1};
+        EXPECT_FALSE(loads(c.build(), &err));
+        EXPECT_NE(err.find("out of range"), std::string::npos) << err;
+    }
+    {
+        Craft2 c;  // 声称有一百万个位置，文件却只有几十字节：必须立刻拒绝，而不是去分配内存
+        c.tf = c.doc_len = c.npos = 1000000;
+        c.pos_deltas = {0};
+        EXPECT_FALSE(loads(c.build(), &err));
+        EXPECT_NE(err.find("position count"), std::string::npos) << err;
+    }
+}
+
+TEST(IndexIoTest, RandomVersion2BodiesWithAValidChecksumNeverCrash) {
+    uint32_t seed = 271828;
+    auto rnd = [&]() {
+        seed = seed * 1664525u + 1013904223u;
+        return seed >> 8;
+    };
+    const unsigned char interesting[] = {0, 1, 2, 3, 5, 0x7F, 0x80, 0x81, 0xFF};
+    for (int iter = 0; iter < 3000; ++iter) {
+        ByteWriter w;
+        w.bytes(header(2));
+        for (uint32_t i = 0, n = rnd() % 200; i < n; ++i) {
+            const uint32_t r = rnd();
+            const unsigned char byte = (r % 3 == 0) ? static_cast<unsigned char>(r >> 4)
+                                                    : interesting[(r >> 4) % sizeof interesting];
+            w.bytes(std::string_view(reinterpret_cast<const char*>(&byte), 1));
+        }
+        Index out;
+        std::string err;
+        if (Index::deserialize(seal(w.take()), &out, &err)) out.search("a \"b c\"", 5);  // 万一解析成功了，搜索也不能崩
     }
 }

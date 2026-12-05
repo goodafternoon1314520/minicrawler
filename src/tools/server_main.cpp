@@ -88,6 +88,9 @@ int main(int argc, char** argv) {
         std::cerr << "cannot load " << index_path << ": " << err << "\n";
         return 2;
     }
+    if (!index->has_positions())
+        std::cerr << "warning: " << index_path << " has no position data (version-1 file): phrase queries are degraded to "
+                                                  "plain terms and proximity ranking is off. Rebuild it with mc-index.\n";
 
     mc::SearchServer::TextSourceFactory factory;
     if (mysql_text) {

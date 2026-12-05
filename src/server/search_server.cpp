@@ -467,7 +467,8 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
                 std::chrono::duration_cast<std::chrono::seconds>(Clock::now() - start_time_).count());
 
         std::string b = "{\"uptime_s\":" + num(secs);
-        b += ",\"index\":{\"docs\":" + num(idx->num_docs()) + ",\"terms\":" + num(idx->num_terms()) + "}";
+        b += ",\"index\":{\"docs\":" + num(idx->num_docs()) + ",\"terms\":" + num(idx->num_terms()) +
+             ",\"positions\":" + (idx->has_positions() ? "true" : "false") + "}";
         b += ",\"connections\":{\"open\":" + num(conns_.size()) + ",\"accepted\":" + num(stats_.accepted) +
              ",\"rejected\":" + num(stats_.rejected_conn_limit) + "}";
         b += ",\"requests\":{\"total\":" + num(stats_.requests) + ",\"2xx\":" + num(stats_.by_class[2]) +

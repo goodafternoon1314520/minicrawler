@@ -573,3 +573,20 @@ TEST(SearchServerTest, ShutdownLetsInFlightRequestsFinish) {
     s.shutdown();  // run() 已经返回
     EXPECT_LT(connect_to(s.port(), 1000), 0);  // 监听 socket 已关闭：新连接被拒绝
 }
+
+TEST(SearchServerTest, PhraseQueriesOverHttp) {
+    Running s(opts());
+    ASSERT_TRUE(s.ok);
+    Reply r = get(s.port(), "/search?q=%22search+engines%22");  // 引号要百分号编码成 %22
+    ASSERT_EQ(r.status, 200) << r.raw;
+    EXPECT_TRUE(jsoncheck::is_valid_json(r.body)) << r.body;
+    EXPECT_EQ(total_of(r.body), 1);
+    EXPECT_EQ(total_of(get(s.port(), "/search?q=%22engines+search%22").body), 0);  // 顺序反了
+    EXPECT_EQ(total_of(get(s.port(), "/search?q=engines+search").body), 1);        // 不加引号：两个词都在就行
+
+    EXPECT_EQ(get(s.port(), "/search?q=hello&prox=0").status, 200);
+    EXPECT_EQ(get(s.port(), "/search?q=hello&prox=2").status, 400);
+
+    const Reply st = get(s.port(), "/stats");
+    EXPECT_NE(st.body.find("\"positions\":true"), npos);
+}

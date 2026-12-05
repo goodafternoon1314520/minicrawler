@@ -49,6 +49,7 @@ add_library(mc_core
         src/search/index.cpp
         src/search/snippet.cpp
         src/search/text_source.cpp
+        src/search/query.cpp
         src/server/url_codec.cpp
         src/server/http_parser.cpp
         src/server/http_reply.cpp

@@ -8,6 +8,7 @@
 #include "search/text_source.h"
 #include "server/http_parser.h"
 #include "server/search_api.h"
+#include "search/bytes.h"
 
 namespace {
 
@@ -31,6 +32,27 @@ namespace {
             // 第 3 篇故意没有登记正文
         }
     };
+
+    // （放进匿名命名空间）手工拼一个没有位置信息的版本 1 索引：两篇文档 "inverted index" 和 "index inverted"
+    static mc::Index v1_index() {
+        mc::ByteWriter w;
+        w.bytes(std::string_view("MCIX", 4));
+        w.u32(1);
+        w.varint(2);
+        w.str("a"); w.str(""); w.varint(2);
+        w.str("b"); w.str(""); w.varint(2);
+        w.varint(2);
+        w.str("index");    w.varint(2); w.varint(0); w.varint(1); w.varint(1); w.varint(1);
+        w.str("inverted"); w.varint(2); w.varint(0); w.varint(1); w.varint(1); w.varint(1);
+        const std::string body = w.take();
+        mc::ByteWriter all;
+        all.bytes(body);
+        all.u64(mc::fnv1a64(body));
+        mc::Index idx;
+        std::string err;
+        EXPECT_TRUE(mc::Index::deserialize(all.take(), &idx, &err)) << err;
+        return idx;
+    }
 
 }  // namespace
 
@@ -156,4 +178,36 @@ TEST(SearchApiRenderTest, KLimitsTheResultsButNotTheTotal) {
     EXPECT_NE(json.find("\"total\":2"), npos);
     EXPECT_NE(json.find("\"rank\":1"), npos);
     EXPECT_EQ(json.find("\"rank\":2"), npos);
+}
+
+TEST(SearchApiParamsTest, ProxParameter) {
+    mc::SearchParams p;
+    std::string err;
+    EXPECT_TRUE(mc::parse_search_params(req("/search?q=x"), mc::ApiLimits(), &p, &err));
+    EXPECT_TRUE(p.proximity);
+    ASSERT_TRUE(mc::parse_search_params(req("/search?q=x&prox=0"), mc::ApiLimits(), &p, &err)) << err;
+    EXPECT_FALSE(p.proximity);
+    EXPECT_FALSE(mc::parse_search_params(req("/search?q=x&prox=maybe"), mc::ApiLimits(), &p, &err));
+    EXPECT_EQ(err.find("maybe"), npos);  // 不回显用户的输入
+}
+
+TEST(SearchApiRenderTest, PhraseQueriesWorkAndWarnOnlyForIndexesWithoutPositions) {
+    Fixture f;
+    mc::SearchParams p;
+    p.q = "\"hello world\"";
+    std::string json = mc::render_search_json(f.idx, &f.texts, p, mc::ApiLimits(), nullptr);
+    ASSERT_TRUE(jsoncheck::is_valid_json(json)) << json;
+    EXPECT_NE(json.find("\"total\":1"), npos);
+    EXPECT_EQ(json.find("warning"), npos);
+
+    const mc::Index old = v1_index();
+    p.q = "\"inverted index\"";
+    json = mc::render_search_json(old, nullptr, p, mc::ApiLimits(), nullptr);
+    ASSERT_TRUE(jsoncheck::is_valid_json(json)) << json;
+    EXPECT_NE(json.find("\"warning\":"), npos);
+    EXPECT_NE(json.find("\"total\":2"), npos);
+
+    p.q = "inverted index";  // 没有引号：不需要位置信息，也就没有警告
+    json = mc::render_search_json(old, nullptr, p, mc::ApiLimits(), nullptr);
+    EXPECT_EQ(json.find("warning"), npos);
 }

@@ -127,7 +127,7 @@ namespace mc {
         if (!parse_query(raw_query, lim.max_query_params, &r.request.query)) return fail(400, "bad query string");
 
         r.status = ParseStatus::kOk;
-        r.consumed = end;
+        r.consumed = term + 4;
         return r;
     }
 
