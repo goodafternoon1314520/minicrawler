@@ -126,3 +126,21 @@ terms); it is computed for every candidate, so top-k stays an exact prefix of th
 The loader validates positions too (counts, ranges, strict ordering, and tf == positions + 2 * title positions).
 Version-1 files load without positions: phrase queries degrade to AND of their words and the response carries a
 warning; saving such an index writes version 1 again.
+
+### Positions, phrases, proximity
+
+Every posting stores token positions (delta+varint, index format v2). A position is the tokenizer's layout, not
+a byte offset: consecutive words are adjacent, overlapping CJK bigrams inside one run are adjacent, and a CJK run
+is followed by a one-slot gap. So `"东京都"` (one run) matches the bigrams 东京+京都 but `东京 京都` (two runs) does
+not. Title tokens come first; the body starts `kFieldGap` (128) positions after the title, so phrases and
+proximity never straddle the fields.
+
+A phrase = intersect the posting lists of its tokens, then verify the offsets with binary search in the position
+lists. The result is a virtual posting list (tf = weighted occurrences, title x3) that goes through the same
+BM25 / AND / OR code as a plain term. Proximity: for a document containing >= 2 bare query terms, bonus =
+0.3 * sum(idf) / (1 + extra), where extra = (smallest window covering one occurrence of each term) - (number of
+terms); it is computed for every candidate, so top-k stays an exact prefix of the full ranking.
+
+The loader validates positions too (counts, ranges, strict ordering, and tf == positions + 2 * title positions).
+Version-1 files load without positions: phrase queries degrade to AND of their words and the response carries a
+warning; saving such an index writes version 1 again.

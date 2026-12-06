@@ -23,6 +23,7 @@
 
 #include "search/bytes.h"
 #include "search/tokenizer.h"
+#include "search/delete_set.h"
 
 namespace mc {
     namespace {
@@ -33,13 +34,6 @@ namespace mc {
             if (err) *err = msg;
             return false;
         }
-
-// a 是否应该排在 b 前面：分数高的在前，分数相同时文档号小的在前（全序，结果是确定的）
-        struct Better {
-            bool operator()(const Hit& a, const Hit& b) const {
-                return a.score > b.score || (a.score == b.score && a.doc < b.doc);
-            }
-        };
 
     }  // namespace
 
@@ -157,73 +151,92 @@ namespace mc {
 
 // ---------- 搜索 ----------
 
-    SearchResult Index::search(const std::string& query, size_t k, QueryMode mode, bool proximity) const {
-        SearchResult res;
-        ParsedQuery pq = parse_query(query);
-        if (docs_.empty() || (pq.terms.empty() && pq.phrases.empty())) return res;
-
-        if (!has_positions_ && !pq.phrases.empty()) {  // 旧索引：短语降级成它的词，并告诉调用方
-            res.degraded = true;
-            for (const Phrase& ph : pq.phrases)
-                for (const std::string& t : ph.terms) pq.terms.push_back(t);
-            pq.phrases.clear();
-            std::sort(pq.terms.begin(), pq.terms.end());
-            pq.terms.erase(std::unique(pq.terms.begin(), pq.terms.end()), pq.terms.end());
+    void HitCollector::offer(uint32_t doc, double score) {
+        ++total_;
+        if (k_ == 0) return;
+        const Hit h{doc, score};
+        if (heap_.size() < k_) {
+            heap_.push(h);
+        } else if (Better()(h, heap_.top())) {  // 比当前第 k 名好：把它顶掉
+            heap_.pop();
+            heap_.push(h);
         }
+    }
 
-        const double n = static_cast<double>(docs_.size());
-        auto idf_of = [n](size_t df_count) {
-            const double df = static_cast<double>(df_count);
-            return std::log(1.0 + (n - df + 0.5) / (df + 0.5));  // 恒为正
-        };
+    std::vector<Hit> HitCollector::take() {
+        std::vector<Hit> out;
+        out.reserve(heap_.size());
+        while (!heap_.empty()) {  // 出堆顺序是从最差到最好
+            out.push_back(heap_.top());
+            heap_.pop();
+        }
+        std::reverse(out.begin(), out.end());
+        return out;
+    }
 
-        // 1) 把每个词、每个短语都变成一份倒排表：普通词直接指向索引里的那份，短语是临时算出来的虚拟列表
-        struct TermList {
-            const std::vector<Posting>* list;
-            double idf;
-            const TermData* data;  // 普通词指向它的数据（取位置用）；短语是 nullptr
-        };
-        std::vector<TermList> lists;
-        std::deque<std::vector<Posting>> phrase_hits;  // deque：push_back 不会让已经取走的地址失效
-
+    void Index::prepare(const ParsedQuery& pq, Prepared* out) const {
+        out->lists.clear();
+        out->phrase_hits.clear();
         for (const std::string& t : pq.terms) {
             auto it = terms_.find(t);
-            if (it == terms_.end()) {
-                if (mode == QueryMode::kAnd) return res;  // AND：有一个词根本不存在，就不可能有结果
-                continue;
-            }
-            lists.push_back({&it->second.postings, idf_of(it->second.postings.size()), &it->second});
+            if (it == terms_.end()) out->lists.push_back(Prepared::List{nullptr, nullptr});
+            else out->lists.push_back(Prepared::List{&it->second.postings, &it->second});
         }
         for (const Phrase& ph : pq.phrases) {
-            phrase_hits.push_back(match_phrase(ph));
-            if (phrase_hits.back().empty()) {
-                if (mode == QueryMode::kAnd) return res;
+            out->phrase_hits.push_back(match_phrase(ph));  // deque：之后 push_back 不会让已经取走的地址失效
+            const std::vector<Posting>& v = out->phrase_hits.back();
+            out->lists.push_back(v.empty() ? Prepared::List{nullptr, nullptr} : Prepared::List{&v, nullptr});
+        }
+    }
+
+    void Index::count_live(const Prepared& prep, const DeleteSet* dead, std::vector<uint64_t>* df) const {
+        const bool any_dead = dead != nullptr && dead->count() > 0;
+        for (size_t i = 0; i < prep.lists.size() && i < df->size(); ++i) {
+            const std::vector<Posting>* l = prep.lists[i].list;
+            if (!l) continue;
+            if (!any_dead) {  // 没有删除时，文档频率就是倒排表的长度
+                (*df)[i] += l->size();
                 continue;
             }
-            lists.push_back({&phrase_hits.back(), idf_of(phrase_hits.back().size()), nullptr});
+            uint64_t c = 0;
+            for (const Posting& p : *l)
+                if (!dead->test(p.doc)) ++c;
+            (*df)[i] += c;
         }
-        if (lists.empty()) return res;
+    }
 
-        size_t bare = 0;
-        for (const TermList& l : lists)
-            if (l.data) ++bare;
-        const bool use_prox = proximity && has_positions_ && bare >= 2;
+    void Index::score(const Prepared& prep, QueryMode mode, bool proximity, const QueryStats& st, const DeleteSet* dead,
+                      uint32_t doc_base, HitCollector* out) const {
+        const size_t L = prep.lists.size();
+        if (L == 0 || docs_.empty() || st.docs == 0 || st.df.size() != L) return;
 
-        const double avgdl = total_length_ > 0 ? static_cast<double>(total_length_) / n : 1.0;
-        auto score_of = [&](const TermList& tl, const Posting& p) {
+        const double n = static_cast<double>(st.docs);
+        std::vector<double> idf(L);
+        for (size_t i = 0; i < L; ++i) {
+            const double df = static_cast<double>(st.df[i]);
+            idf[i] = std::log(1.0 + (n - df + 0.5) / (df + 0.5));  // 恒为正
+        }
+        const double avgdl = st.total_length > 0 ? static_cast<double>(st.total_length) / n : 1.0;
+
+        auto alive = [dead](uint32_t doc) { return dead == nullptr || !dead->test(doc); };
+        auto score_of = [&](size_t i, const Posting& p) {
             const double dl = static_cast<double>(docs_[p.doc].length);
             const double tf = static_cast<double>(p.tf);
             const double norm = kK1 * (1.0 - kB + kB * dl / avgdl);  // 文档越长，同样的词频越不值钱
-            return tl.idf * (tf * (kK1 + 1.0)) / (tf + norm);
+            return idf[i] * (tf * (kK1 + 1.0)) / (tf + norm);
         };
         auto find_posting = [](const std::vector<Posting>& l, uint32_t doc) -> const Posting* {
             auto it = std::lower_bound(l.begin(), l.end(), doc, [](const Posting& x, uint32_t d) { return x.doc < d; });
             return (it != l.end() && it->doc == doc) ? &*it : nullptr;
         };
 
-        // 邻近度：found[i] 是第 i 份列表在这篇文档里的那一项（没有则为 nullptr）。
-        // 在"至少两个普通词都出现了"的文档上，找覆盖每个词至少一次的最小窗口：
-        // 把各词的有序位置列表做多路归并，每次弹出最小的位置，用当前最大位置算窗口长度。
+        size_t bare = 0;
+        for (const Prepared::List& l : prep.lists)
+            if (l.list && l.data) ++bare;
+        const bool use_prox = proximity && has_positions_ && bare >= 2;
+
+        // 邻近度：found[i] 是第 i 项在这篇文档里的那一条（没有则为 nullptr）。在"至少两个普通词都出现了"的文档上，
+        // 找覆盖每个词至少一次的最小窗口：把各词的有序位置列表做多路归并，每次弹出最小的位置，用当前最大位置算窗口。
         auto proximity_of = [&](const std::vector<const Posting*>& found) -> double {
             struct Src {
                 const uint32_t* cur;
@@ -231,10 +244,10 @@ namespace mc {
                 double idf;
             };
             std::vector<Src> srcs;
-            for (size_t i = 0; i < lists.size(); ++i) {
-                if (!found[i] || !lists[i].data || found[i]->pos_count == 0) continue;
-                const uint32_t* b = lists[i].data->positions.data() + found[i]->pos_begin;
-                srcs.push_back({b, b + found[i]->pos_count, lists[i].idf});
+            for (size_t i = 0; i < L; ++i) {
+                if (!found[i] || !prep.lists[i].data || found[i]->pos_count == 0) continue;
+                const uint32_t* b = prep.lists[i].data->positions.data() + found[i]->pos_begin;
+                srcs.push_back({b, b + found[i]->pos_count, idf[i]});
             }
             if (srcs.size() < 2) return 0.0;
 
@@ -260,67 +273,129 @@ namespace mc {
             return kProxWeight * idf_sum / (1.0 + extra);
         };
 
-        // 2) 小根堆：堆顶永远是当前前 k 名里最差的一个，来了更好的就把它顶掉
-        std::priority_queue<Hit, std::vector<Hit>, Better> heap;
-        auto offer = [&](Hit h) {
-            ++res.total;
-            if (k == 0) return;
-            if (heap.size() < k) {
-                heap.push(h);
-            } else if (Better()(h, heap.top())) {
-                heap.pop();
-                heap.push(h);
-            }
-        };
-
         if (mode == QueryMode::kAnd) {
-            // 从最短的倒排表出发，在其他表里二分查找。稳定排序保证相同长度时顺序固定，浮点求和顺序也就固定
-            std::stable_sort(lists.begin(), lists.end(),
-                             [](const TermList& a, const TermList& b) { return a.list->size() < b.list->size(); });
-            std::vector<size_t> cursor(lists.size(), 0);  // 每个表的游标只会前进，因为被查的文档号是递增的
-            std::vector<const Posting*> found(lists.size(), nullptr);
-            for (const Posting& p : *lists[0].list) {
-                double score = score_of(lists[0], p);
-                found[0] = &p;
+            for (const Prepared::List& l : prep.lists)
+                if (!l.list) return;  // 这个段里缺了某个词：不可能整体命中
+            size_t drv = 0;           // 从最短的倒排表出发；长度相同时取规范顺序靠前的，结果是确定的
+            for (size_t i = 1; i < L; ++i)
+                if (prep.lists[i].list->size() < prep.lists[drv].list->size()) drv = i;
+
+            std::vector<size_t> cursor(L, 0);  // 每个表的游标只会前进，因为被查的文档号是递增的
+            std::vector<const Posting*> found(L, nullptr);
+            for (const Posting& p : *prep.lists[drv].list) {
+                if (!alive(p.doc)) continue;
+                found[drv] = &p;
                 bool all = true;
-                for (size_t i = 1; i < lists.size() && all; ++i) {
-                    const std::vector<Posting>& l = *lists[i].list;
+                for (size_t i = 0; i < L && all; ++i) {
+                    if (i == drv) continue;
+                    const std::vector<Posting>& l = *prep.lists[i].list;
                     auto it = std::lower_bound(l.begin() + static_cast<std::ptrdiff_t>(cursor[i]), l.end(), p.doc,
                                                [](const Posting& x, uint32_t d) { return x.doc < d; });
                     cursor[i] = static_cast<size_t>(it - l.begin());
-                    if (it == l.end() || it->doc != p.doc) {
-                        all = false;
-                    } else {
-                        score += score_of(lists[i], *it);
-                        found[i] = &*it;
-                    }
+                    if (it == l.end() || it->doc != p.doc) all = false;
+                    else found[i] = &*it;
                 }
                 if (!all) continue;
-                if (use_prox) score += proximity_of(found);
-                offer(Hit{p.doc, score});
+                double s = 0.0;  // 按规范顺序求和：和用哪个表出发无关，浮点结果逐位相同
+                for (size_t i = 0; i < L; ++i) s += score_of(i, *found[i]);
+                if (use_prox) s += proximity_of(found);
+                out->offer(doc_base + p.doc, s);
             }
-        } else {
-            std::unordered_map<uint32_t, double> acc;  // OR：每个命中的文档都要累加，常见词会让它很大
-            for (const TermList& tl : lists)
-                for (const Posting& p : *tl.list) acc[p.doc] += score_of(tl, p);
-            if (use_prox) {
-                std::vector<const Posting*> found(lists.size(), nullptr);
-                for (auto& [doc, score] : acc) {
-                    for (size_t i = 0; i < lists.size(); ++i)
-                        found[i] = lists[i].data ? find_posting(*lists[i].list, doc) : nullptr;
-                    score += proximity_of(found);
-                }
-            }
-            for (const auto& [doc, score] : acc) offer(Hit{doc, score});
+            return;
         }
 
-        res.hits.reserve(heap.size());
-        while (!heap.empty()) {  // 出堆顺序是从最差到最好
-            res.hits.push_back(heap.top());
-            heap.pop();
+        std::unordered_map<uint32_t, double> acc;  // OR：每个命中的文档都要累加，常见词会让它很大
+        for (size_t i = 0; i < L; ++i) {
+            if (!prep.lists[i].list) continue;
+            for (const Posting& p : *prep.lists[i].list)
+                if (alive(p.doc)) acc[p.doc] += score_of(i, p);  // 每篇文档里也是按规范顺序累加
         }
-        std::reverse(res.hits.begin(), res.hits.end());
+        if (use_prox) {
+            std::vector<const Posting*> found(L, nullptr);
+            for (auto& kv : acc) {
+                for (size_t i = 0; i < L; ++i)
+                    found[i] = (prep.lists[i].list && prep.lists[i].data) ? find_posting(*prep.lists[i].list, kv.first) : nullptr;
+                kv.second += proximity_of(found);
+            }
+        }
+        for (const auto& kv : acc) out->offer(doc_base + kv.first, kv.second);
+    }
+
+    SearchResult Index::search(const std::string& query, size_t k, QueryMode mode, bool proximity) const {
+        SearchResult res;
+        ParsedQuery pq = parse_query(query);
+        if (docs_.empty() || (pq.terms.empty() && pq.phrases.empty())) return res;
+
+        if (!has_positions_ && !pq.phrases.empty()) {  // 旧索引：短语降级成它的词，并告诉调用方
+            res.degraded = true;
+            for (const Phrase& ph : pq.phrases)
+                for (const std::string& t : ph.terms) pq.terms.push_back(t);
+            pq.phrases.clear();
+            std::sort(pq.terms.begin(), pq.terms.end());
+            pq.terms.erase(std::unique(pq.terms.begin(), pq.terms.end()), pq.terms.end());
+        }
+
+        Prepared prep;
+        prepare(pq, &prep);
+        QueryStats st;
+        st.docs = docs_.size();
+        st.total_length = total_length_;
+        st.df.assign(prep.lists.size(), 0);
+        count_live(prep, nullptr, &st.df);
+        if (mode == QueryMode::kAnd)
+            for (uint64_t d : st.df)
+                if (d == 0) return res;  // AND：有一项根本不存在，就不可能有结果
+
+        HitCollector hc(k);
+        score(prep, mode, proximity, st, nullptr, 0, &hc);
+        res.total = hc.total();
+        res.hits = hc.take();
         return res;
+    }
+
+    bool Index::merge(const std::vector<MergeSource>& sources, Index* out, std::string* err) {
+        constexpr uint32_t kNone = 0xFFFFFFFFu;
+        uint64_t live_total = 0;
+        for (const MergeSource& s : sources) {
+            if (!s.index) return fail(err, "null merge source");
+            if (!s.index->has_positions_) return fail(err, "cannot merge an index without position data");
+            if (s.dead && s.dead->capacity() != s.index->docs_.size())
+                return fail(err, "delete set does not match its segment");
+            live_total += s.index->docs_.size() - (s.dead ? s.dead->count() : 0);
+        }
+        if (live_total >= kNone) return fail(err, "too many documents to merge");
+
+        Index merged;
+        merged.docs_.reserve(static_cast<size_t>(live_total));
+        std::vector<std::vector<uint32_t>> remap(sources.size());  // 旧文档号 -> 新文档号（已删除的是 kNone）
+        for (size_t si = 0; si < sources.size(); ++si) {
+            const Index& ix = *sources[si].index;
+            const DeleteSet* dead = sources[si].dead;
+            remap[si].assign(ix.docs_.size(), kNone);
+            for (uint32_t d = 0; d < ix.docs_.size(); ++d) {
+                if (dead && dead->test(d)) continue;
+                remap[si][d] = static_cast<uint32_t>(merged.docs_.size());
+                merged.total_length_ += ix.docs_[d].length;
+                merged.docs_.push_back(ix.docs_[d]);  // 长度和 body_start 原样保留，位置才有意义
+            }
+        }
+        // 按段的顺序处理，所以每个词的文档号天然是递增的；位置原样复制，不需要原文
+        for (size_t si = 0; si < sources.size(); ++si) {
+            for (const auto& kv : sources[si].index->terms_) {
+                const TermData& src = kv.second;
+                TermData* dst = nullptr;  // 只有这个词在活文档里出现了，才在结果里创建它
+                for (const Posting& p : src.postings) {
+                    const uint32_t nd = remap[si][p.doc];
+                    if (nd == kNone) continue;
+                    if (!dst) dst = &merged.terms_[kv.first];
+                    dst->postings.push_back(Posting{nd, p.tf, static_cast<uint32_t>(dst->positions.size()), p.pos_count});
+                    const auto b = src.positions.begin() + static_cast<std::ptrdiff_t>(p.pos_begin);
+                    dst->positions.insert(dst->positions.end(), b, b + static_cast<std::ptrdiff_t>(p.pos_count));
+                }
+            }
+        }
+        *out = std::move(merged);
+        return true;
     }
 
 // ---------- 序列化 ----------

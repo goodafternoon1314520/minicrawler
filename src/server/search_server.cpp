@@ -76,7 +76,7 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
 
     }  // namespace
 
-    SearchServer::SearchServer(ServerOptions opt, std::shared_ptr<const Index> index, IndexLoader loader,
+    SearchServer::SearchServer(ServerOptions opt, std::shared_ptr<const Searchable> index, IndexLoader loader,
                                TextSourceFactory texts)
             : opt_(std::move(opt)),
               texts_factory_(std::move(texts)),
@@ -456,7 +456,7 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
     }
 
     ServerResponse SearchServer::stats_response() {
-        const std::shared_ptr<const Index> idx = current_index();
+        const std::shared_ptr<const Searchable> idx = current_index();
         size_t pending;
         {
             std::lock_guard<std::mutex> lk(jobs_mu_);
@@ -468,7 +468,7 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
 
         std::string b = "{\"uptime_s\":" + num(secs);
         b += ",\"index\":{\"docs\":" + num(idx->num_docs()) + ",\"terms\":" + num(idx->num_terms()) +
-             ",\"positions\":" + (idx->has_positions() ? "true" : "false") + "}";
+             ",\"segments\":" + num(idx->num_segments()) + ",\"positions\":" + (idx->has_positions() ? "true" : "false") + "}";
         b += ",\"connections\":{\"open\":" + num(conns_.size()) + ",\"accepted\":" + num(stats_.accepted) +
              ",\"rejected\":" + num(stats_.rejected_conn_limit) + "}";
         b += ",\"requests\":{\"total\":" + num(stats_.requests) + ",\"2xx\":" + num(stats_.by_class[2]) +
@@ -485,7 +485,7 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
 
 // ---------- 索引的加载与替换 ----------
 
-    std::shared_ptr<const Index> SearchServer::current_index() const {
+    std::shared_ptr<const Searchable> SearchServer::current_index() const {
         std::lock_guard<std::mutex> lk(index_mu_);
         return index_;  // 拷贝一份 shared_ptr：调用者手里的这份索引在它用完之前不会被释放
     }
@@ -504,7 +504,7 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
     }
 
     void SearchServer::reload_main() {
-        std::shared_ptr<const Index> fresh;
+        std::shared_ptr<const Searchable> fresh;
         std::string err;
         bool ok = false;
         try {
@@ -551,7 +551,7 @@ if(sp.get("q")){$("q").value=sp.get("q");$("or").checked=sp.get("mode")==="or";r
 
             ServerResponse resp;
             try {
-                const std::shared_ptr<const Index> idx = current_index();  // 整个请求用同一份快照
+                const std::shared_ptr<const Searchable> idx = current_index();  // 整个请求用同一份快照
                 uint64_t took = 0;
                 resp.body = render_search_json(*idx, texts.get(), job.params, opt_.api, &took);
                 stats_.searches++;

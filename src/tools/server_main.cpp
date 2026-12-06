@@ -1,5 +1,5 @@
 // 用法: mc-server --index FILE [--port N] [--bind ADDR] [--workers N] [--queue N] [--max-conn N]
-//                 [--text-dir DIR | --mysql-text] [--header-timeout-ms N] [--max-k N]
+//                 [--text-dir DIR | --mysql-text] [--header-timeout-ms N] [--max-k N] [--index-dir DIR | --index FILE]
 //   --text-dir     用于摘要：读取 file:// URL 对应的文件（只允许 DIR 之内）。配合 mc-index --from-dir 使用
 //   --mysql-text   用于摘要：从 MySQL 的 documents 表取正文（需要 MC_DB_* 环境变量）
 //   SIGHUP 重新加载索引文件；SIGINT / SIGTERM 优雅退出
@@ -18,12 +18,13 @@
 #include "server/search_server.h"
 #include "storage/mysql_db.h"
 #include "storage/mysql_text_source.h"
+#include "search/index_dir.h"
 
 namespace {
 
     void usage() {
         std::cerr << "usage: mc-server --index FILE [--port N] [--bind ADDR] [--workers N] [--queue N] [--max-conn N]\n"
-                     "                 [--text-dir DIR | --mysql-text] [--header-timeout-ms N] [--max-k N]\n";
+                     "                 [--text-dir DIR | --mysql-text] [--header-timeout-ms N] [--max-k N] [--index-dir DIR | --index FILE]\n";
     }
 
     bool to_long(const char* s, long* out) {
@@ -46,7 +47,7 @@ int main(int argc, char** argv) {
     sigaddset(&sigs, SIGTERM);
     pthread_sigmask(SIG_BLOCK, &sigs, nullptr);
 
-    std::string index_path, text_dir;
+    std::string index_path, index_dir, text_dir;
     bool mysql_text = false;
     mc::ServerOptions opt;
     for (int i = 1; i < argc; ++i) {
@@ -55,6 +56,7 @@ int main(int argc, char** argv) {
         if (a == "--index" && i + 1 < argc) index_path = argv[++i];
         else if (a == "--bind" && i + 1 < argc) opt.bind_addr = argv[++i];
         else if (a == "--text-dir" && i + 1 < argc) text_dir = argv[++i];
+        else if (a == "--index-dir" && i + 1 < argc) index_dir = argv[++i];
         else if (a == "--mysql-text") mysql_text = true;
         else if ((a == "--port" || a == "--workers" || a == "--queue" || a == "--max-conn" ||
                   a == "--header-timeout-ms" || a == "--max-k") && i + 1 < argc && to_long(argv[i + 1], &v) && v >= 0) {
@@ -70,27 +72,44 @@ int main(int argc, char** argv) {
             return 1;
         }
     }
-    if (index_path.empty() || (mysql_text && !text_dir.empty())) {
+    if ((index_path.empty() == index_dir.empty()) || (mysql_text && !text_dir.empty())) {  // 必须恰好指定一个索引来源
         usage();
         return 1;
     }
 
     // 加载索引。热加载时用同一个函数（它在加载线程里执行）
-    auto loader = [index_path](std::shared_ptr<const mc::Index>* out, std::string* err) {
-        auto idx = std::make_shared<mc::Index>();
-        if (!mc::Index::load(index_path, idx.get(), err)) return false;
-        *out = idx;
-        return true;
-    };
-    std::shared_ptr<const mc::Index> index;
+    std::shared_ptr<const mc::Searchable> index;
+    mc::SearchServer::IndexLoader loader;
     std::string err;
+    if (!index_dir.empty()) {
+        // 段目录：热加载只读新增或变化的段，没变的段直接复用上一份快照里的
+        auto last = std::make_shared<std::shared_ptr<const mc::IndexSnapshot>>();
+        loader = [index_dir, last](std::shared_ptr<const mc::Searchable>* out, std::string* e) {
+            std::shared_ptr<const mc::IndexSnapshot> snap;
+            mc::ReloadReport rep;
+            if (!mc::read_index_dir(index_dir, *last, &snap, e, &rep)) return false;
+            *last = snap;
+            *out = snap;
+            std::cerr << "[server] generation " << rep.generation << ": reused " << rep.reused << " segment(s), loaded "
+                      << rep.loaded << " segment(s) and " << rep.deletes_loaded << " delete file(s)\n";
+            return true;
+        };
+    } else {
+        loader = [index_path](std::shared_ptr<const mc::Searchable>* out, std::string* e) {
+            auto idx = std::make_shared<mc::Index>();
+            if (!mc::Index::load(index_path, idx.get(), e)) return false;
+            *out = idx;
+            return true;
+        };
+    }
     if (!loader(&index, &err)) {
-        std::cerr << "cannot load " << index_path << ": " << err << "\n";
+        std::cerr << "cannot load " << (index_dir.empty() ? index_path : index_dir) << ": " << err << "\n";
         return 2;
     }
     if (!index->has_positions())
-        std::cerr << "warning: " << index_path << " has no position data (version-1 file): phrase queries are degraded to "
-                                                  "plain terms and proximity ranking is off. Rebuild it with mc-index.\n";
+        std::cerr << "warning: " << index_path
+                  << " has no position data (version-1 file): phrase queries are degraded to plain terms and "
+                     "proximity ranking is off. Rebuild it with mc-index.\n";
 
     mc::SearchServer::TextSourceFactory factory;
     if (mysql_text) {

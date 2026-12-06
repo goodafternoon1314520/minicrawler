@@ -1,1057 +1,970 @@
-Start testing: Nov 30 15:50 JST
+Start testing: Dec 06 18:14 JST
 ----------------------------------------------------------
-31/123 Testing: AsyncCrawlerTest.CrawlsWholeSiteConcurrently
-31/123 Test: AsyncCrawlerTest.CrawlsWholeSiteConcurrently
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerTest.CrawlsWholeSiteConcurrently" "--gtest_also_run_disabled_tests"
+240/344 Testing: SearchServerTest.HealthAndStandardHeaders
+240/344 Test: SearchServerTest.HealthAndStandardHeaders
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.HealthAndStandardHeaders" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerTest.CrawlsWholeSiteConcurrently" start time: Nov 30 15:50 JST
+"SearchServerTest.HealthAndStandardHeaders" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerTest.CrawlsWholeSiteConcurrently
+Note: Google Test filter = SearchServerTest.HealthAndStandardHeaders
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerTest
-[ RUN      ] AsyncCrawlerTest.CrawlsWholeSiteConcurrently
-[       OK ] AsyncCrawlerTest.CrawlsWholeSiteConcurrently (506 ms)
-[----------] 1 test from AsyncCrawlerTest (507 ms total)
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.HealthAndStandardHeaders
+[       OK ] SearchServerTest.HealthAndStandardHeaders (6 ms)
+[----------] 1 test from SearchServerTest (6 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (507 ms total)
+[==========] 1 test from 1 test suite ran. (7 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.52 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"AsyncCrawlerTest.CrawlsWholeSiteConcurrently" end time: Nov 30 15:50 JST
-"AsyncCrawlerTest.CrawlsWholeSiteConcurrently" time elapsed: 00:00:00
+"SearchServerTest.HealthAndStandardHeaders" end time: Dec 06 18:14 JST
+"SearchServerTest.HealthAndStandardHeaders" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-32/123 Testing: AsyncCrawlerTest.MaxPagesIsExact
-32/123 Test: AsyncCrawlerTest.MaxPagesIsExact
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerTest.MaxPagesIsExact" "--gtest_also_run_disabled_tests"
+241/344 Testing: SearchServerTest.SearchReturnsValidJsonWithSnippets
+241/344 Test: SearchServerTest.SearchReturnsValidJsonWithSnippets
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.SearchReturnsValidJsonWithSnippets" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerTest.MaxPagesIsExact" start time: Nov 30 15:50 JST
+"SearchServerTest.SearchReturnsValidJsonWithSnippets" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerTest.MaxPagesIsExact
+Note: Google Test filter = SearchServerTest.SearchReturnsValidJsonWithSnippets
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerTest
-[ RUN      ] AsyncCrawlerTest.MaxPagesIsExact
-[       OK ] AsyncCrawlerTest.MaxPagesIsExact (56 ms)
-[----------] 1 test from AsyncCrawlerTest (56 ms total)
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.SearchReturnsValidJsonWithSnippets
+[       OK ] SearchServerTest.SearchReturnsValidJsonWithSnippets (4 ms)
+[----------] 1 test from SearchServerTest (4 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (56 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerTest.MaxPagesIsExact" end time: Nov 30 15:50 JST
-"AsyncCrawlerTest.MaxPagesIsExact" time elapsed: 00:00:00
-----------------------------------------------------------
-
-33/123 Testing: AsyncCrawlerTest.PerHostLimitIsRespected
-33/123 Test: AsyncCrawlerTest.PerHostLimitIsRespected
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerTest.PerHostLimitIsRespected" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerTest.PerHostLimitIsRespected" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerTest.PerHostLimitIsRespected
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerTest
-[ RUN      ] AsyncCrawlerTest.PerHostLimitIsRespected
-[       OK ] AsyncCrawlerTest.PerHostLimitIsRespected (648 ms)
-[----------] 1 test from AsyncCrawlerTest (648 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (648 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.67 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerTest.PerHostLimitIsRespected" end time: Nov 30 15:50 JST
-"AsyncCrawlerTest.PerHostLimitIsRespected" time elapsed: 00:00:00
-----------------------------------------------------------
-
-34/123 Testing: AsyncCrawlerTest.DedupMissingAndDeadLinks
-34/123 Test: AsyncCrawlerTest.DedupMissingAndDeadLinks
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerTest.DedupMissingAndDeadLinks" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerTest.DedupMissingAndDeadLinks" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerTest.DedupMissingAndDeadLinks
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerTest
-[ RUN      ] AsyncCrawlerTest.DedupMissingAndDeadLinks
-[       OK ] AsyncCrawlerTest.DedupMissingAndDeadLinks (53 ms)
-[----------] 1 test from AsyncCrawlerTest (53 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (53 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.06 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerTest.DedupMissingAndDeadLinks" end time: Nov 30 15:50 JST
-"AsyncCrawlerTest.DedupMissingAndDeadLinks" time elapsed: 00:00:00
-----------------------------------------------------------
-
-35/123 Testing: AsyncCrawlerTest.TerminatesWhenNothingToDo
-35/123 Test: AsyncCrawlerTest.TerminatesWhenNothingToDo
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerTest.TerminatesWhenNothingToDo" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerTest.TerminatesWhenNothingToDo" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerTest.TerminatesWhenNothingToDo
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerTest
-[ RUN      ] AsyncCrawlerTest.TerminatesWhenNothingToDo
-[       OK ] AsyncCrawlerTest.TerminatesWhenNothingToDo (52 ms)
-[----------] 1 test from AsyncCrawlerTest (52 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (52 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.06 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerTest.TerminatesWhenNothingToDo" end time: Nov 30 15:50 JST
-"AsyncCrawlerTest.TerminatesWhenNothingToDo" time elapsed: 00:00:00
-----------------------------------------------------------
-
-36/123 Testing: AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed
-36/123 Test: AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed
-status=200 links=25 skipped=0 http://127.0.0.1:46109/
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/1
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/11
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/12
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/13
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/14
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/15
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/16
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/17
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/18
-status=0 links=0 skipped=1 http://127.0.0.1:46109/p/19
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/2
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/3
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/4
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/6
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/5
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/7
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/8
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/9
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/10
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/20
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/21
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/22
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/23
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/24
-status=200 links=0 skipped=0 http://127.0.0.1:46109/p/25
-[       OK ] AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed (58 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (58 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (58 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.RobotsDisallowAndAllowAreObeyed" time elapsed: 00:00:00
-----------------------------------------------------------
-
-37/123 Testing: AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed
-37/123 Test: AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed
-[       OK ] AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed (56 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (56 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (56 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.MissingRobotsMeansEverythingIsAllowed" time elapsed: 00:00:00
-----------------------------------------------------------
-
-38/123 Testing: AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff
-38/123 Test: AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff
-[       OK ] AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff (54 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (54 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (54 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.ObeyRobotsCanBeSwitchedOff" time elapsed: 00:00:00
-----------------------------------------------------------
-
-39/123 Testing: AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed
-39/123 Test: AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed
-[       OK ] AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed (52 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (52 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (53 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.DisallowAllStopsBeforeTheSeed" time elapsed: 00:00:00
-----------------------------------------------------------
-
-40/123 Testing: AsyncCrawlerPolicyTest.RateLimitSpacesRequests
-40/123 Test: AsyncCrawlerPolicyTest.RateLimitSpacesRequests
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.RateLimitSpacesRequests" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.RateLimitSpacesRequests" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.RateLimitSpacesRequests
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.RateLimitSpacesRequests
-[       OK ] AsyncCrawlerPolicyTest.RateLimitSpacesRequests (1147 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (1147 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (1147 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   1.17 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.RateLimitSpacesRequests" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.RateLimitSpacesRequests" time elapsed: 00:00:01
-----------------------------------------------------------
-
-41/123 Testing: AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl
-41/123 Test: AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl
-[       OK ] AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl (1119 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (1119 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (1119 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   1.14 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.CrawlDelayInRobotsSlowsTheCrawl" time elapsed: 00:00:01
-----------------------------------------------------------
-
-42/123 Testing: AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay
-42/123 Test: AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay
-[       OK ] AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay (587 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (587 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (587 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.60 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.CrawlDelayIsCappedByMaxCrawlDelay" time elapsed: 00:00:00
-----------------------------------------------------------
-
-43/123 Testing: AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier
-43/123 Test: AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier
-[       OK ] AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier (53 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (54 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (54 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.RedirectTargetsGoThroughTheFrontier" time elapsed: 00:00:00
-----------------------------------------------------------
-
-44/123 Testing: AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked
-44/123 Test: AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerPolicyTest
-[ RUN      ] AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked
-[       OK ] AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked (53 ms)
-[----------] 1 test from AsyncCrawlerPolicyTest (53 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (53 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked" end time: Nov 30 15:50 JST
-"AsyncCrawlerPolicyTest.RedirectIntoDisallowedPathIsBlocked" time elapsed: 00:00:00
-----------------------------------------------------------
-
-45/123 Testing: AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess
-45/123 Test: AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess
-[       OK ] AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess (258 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (258 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (259 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.27 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.TransientFailuresAreRetriedUntilSuccess" time elapsed: 00:00:00
-----------------------------------------------------------
-
-46/123 Testing: AsyncCrawlerRetryTest.GivesUpAfterMaxRetries
-46/123 Test: AsyncCrawlerRetryTest.GivesUpAfterMaxRetries
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.GivesUpAfterMaxRetries" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.GivesUpAfterMaxRetries" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.GivesUpAfterMaxRetries
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.GivesUpAfterMaxRetries
-[       OK ] AsyncCrawlerRetryTest.GivesUpAfterMaxRetries (260 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (261 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (261 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.27 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.GivesUpAfterMaxRetries" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.GivesUpAfterMaxRetries" time elapsed: 00:00:00
-----------------------------------------------------------
-
-47/123 Testing: AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried
-47/123 Test: AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried
-[       OK ] AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried (54 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (54 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (54 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.PermanentFailuresAreNotRetried" time elapsed: 00:00:00
-----------------------------------------------------------
-
-48/123 Testing: AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp
-48/123 Test: AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp
-[       OK ] AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp (153 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (153 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (153 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.17 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.ConnectionRefusedIsRetriedThenGivenUp" time elapsed: 00:00:00
-----------------------------------------------------------
-
-49/123 Testing: AsyncCrawlerRetryTest.RetryAfterIsHonored
-49/123 Test: AsyncCrawlerRetryTest.RetryAfterIsHonored
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.RetryAfterIsHonored" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.RetryAfterIsHonored" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.RetryAfterIsHonored
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.RetryAfterIsHonored
-[       OK ] AsyncCrawlerRetryTest.RetryAfterIsHonored (1057 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (1057 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (1058 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   1.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.RetryAfterIsHonored" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.RetryAfterIsHonored" time elapsed: 00:00:01
-----------------------------------------------------------
-
-50/123 Testing: AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately
-50/123 Test: AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately
-[       OK ] AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately (53 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (53 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (54 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.RetryAfterBeyondTheCapGivesUpImmediately" time elapsed: 00:00:00
-----------------------------------------------------------
-
-51/123 Testing: AsyncCrawlerRetryTest.BackoffGrowsExponentially
-51/123 Test: AsyncCrawlerRetryTest.BackoffGrowsExponentially
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerRetryTest.BackoffGrowsExponentially" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerRetryTest.BackoffGrowsExponentially" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerRetryTest.BackoffGrowsExponentially
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerRetryTest
-[ RUN      ] AsyncCrawlerRetryTest.BackoffGrowsExponentially
-[       OK ] AsyncCrawlerRetryTest.BackoffGrowsExponentially (757 ms)
-[----------] 1 test from AsyncCrawlerRetryTest (757 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (758 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.77 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerRetryTest.BackoffGrowsExponentially" end time: Nov 30 15:50 JST
-"AsyncCrawlerRetryTest.BackoffGrowsExponentially" time elapsed: 00:00:00
-----------------------------------------------------------
-
-52/123 Testing: AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts
-52/123 Test: AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_crawler_test" "--gtest_filter=AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncCrawlerMetricsTest
-[ RUN      ] AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts
-[       OK ] AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts (75 ms)
-[----------] 1 test from AsyncCrawlerMetricsTest (75 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (75 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.09 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts" end time: Nov 30 15:50 JST
-"AsyncCrawlerMetricsTest.LatencyBytesAndStatusCounts" time elapsed: 00:00:00
-----------------------------------------------------------
-
-53/123 Testing: AsyncHttpTest.SingleGet
-53/123 Test: AsyncHttpTest.SingleGet
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_http_test" "--gtest_filter=AsyncHttpTest.SingleGet" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncHttpTest.SingleGet" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncHttpTest.SingleGet
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncHttpTest
-[ RUN      ] AsyncHttpTest.SingleGet
-[       OK ] AsyncHttpTest.SingleGet (51 ms)
-[----------] 1 test from AsyncHttpTest (51 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (51 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.06 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncHttpTest.SingleGet" end time: Nov 30 15:50 JST
-"AsyncHttpTest.SingleGet" time elapsed: 00:00:00
-----------------------------------------------------------
-
-54/123 Testing: AsyncHttpTest.ManyConcurrentRequestsOnOneThread
-54/123 Test: AsyncHttpTest.ManyConcurrentRequestsOnOneThread
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_http_test" "--gtest_filter=AsyncHttpTest.ManyConcurrentRequestsOnOneThread" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncHttpTest.ManyConcurrentRequestsOnOneThread" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncHttpTest.ManyConcurrentRequestsOnOneThread
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncHttpTest
-[ RUN      ] AsyncHttpTest.ManyConcurrentRequestsOnOneThread
-[       OK ] AsyncHttpTest.ManyConcurrentRequestsOnOneThread (166 ms)
-[----------] 1 test from AsyncHttpTest (166 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (166 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.18 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncHttpTest.ManyConcurrentRequestsOnOneThread" end time: Nov 30 15:50 JST
-"AsyncHttpTest.ManyConcurrentRequestsOnOneThread" time elapsed: 00:00:00
-----------------------------------------------------------
-
-55/123 Testing: AsyncHttpTest.TimeoutOnSilentServer
-55/123 Test: AsyncHttpTest.TimeoutOnSilentServer
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_http_test" "--gtest_filter=AsyncHttpTest.TimeoutOnSilentServer" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncHttpTest.TimeoutOnSilentServer" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncHttpTest.TimeoutOnSilentServer
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncHttpTest
-[ RUN      ] AsyncHttpTest.TimeoutOnSilentServer
-[       OK ] AsyncHttpTest.TimeoutOnSilentServer (1060 ms)
-[----------] 1 test from AsyncHttpTest (1060 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (1061 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   1.07 sec
-----------------------------------------------------------
-Test Passed.
-"AsyncHttpTest.TimeoutOnSilentServer" end time: Nov 30 15:50 JST
-"AsyncHttpTest.TimeoutOnSilentServer" time elapsed: 00:00:01
-----------------------------------------------------------
-
-56/123 Testing: AsyncHttpTest.ConnectionRefused
-56/123 Test: AsyncHttpTest.ConnectionRefused
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_http_test" "--gtest_filter=AsyncHttpTest.ConnectionRefused" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncHttpTest.ConnectionRefused" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncHttpTest.ConnectionRefused
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from AsyncHttpTest
-[ RUN      ] AsyncHttpTest.ConnectionRefused
-[       OK ] AsyncHttpTest.ConnectionRefused (0 ms)
-[----------] 1 test from AsyncHttpTest (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
+[==========] 1 test from 1 test suite ran. (4 ms total)
 [  PASSED  ] 1 test.
 <end of output>
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"AsyncHttpTest.ConnectionRefused" end time: Nov 30 15:50 JST
-"AsyncHttpTest.ConnectionRefused" time elapsed: 00:00:00
+"SearchServerTest.SearchReturnsValidJsonWithSnippets" end time: Dec 06 18:14 JST
+"SearchServerTest.SearchReturnsValidJsonWithSnippets" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-57/123 Testing: AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously
-57/123 Test: AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/async_http_test" "--gtest_filter=AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously" "--gtest_also_run_disabled_tests"
+242/344 Testing: SearchServerTest.PercentEncodedChineseQuery
+242/344 Test: SearchServerTest.PercentEncodedChineseQuery
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.PercentEncodedChineseQuery" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously" start time: Nov 30 15:50 JST
+"SearchServerTest.PercentEncodedChineseQuery" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously
+Note: Google Test filter = SearchServerTest.PercentEncodedChineseQuery
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from AsyncHttpTest
-[ RUN      ] AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously
-[       OK ] AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously (20 ms)
-[----------] 1 test from AsyncHttpTest (20 ms total)
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.PercentEncodedChineseQuery
+[       OK ] SearchServerTest.PercentEncodedChineseQuery (2 ms)
+[----------] 1 test from SearchServerTest (2 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (20 ms total)
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.PercentEncodedChineseQuery" end time: Dec 06 18:14 JST
+"SearchServerTest.PercentEncodedChineseQuery" time elapsed: 00:00:00
+----------------------------------------------------------
+
+243/344 Testing: SearchServerTest.OrModeAndKLimit
+243/344 Test: SearchServerTest.OrModeAndKLimit
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.OrModeAndKLimit" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.OrModeAndKLimit" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.OrModeAndKLimit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.OrModeAndKLimit
+[       OK ] SearchServerTest.OrModeAndKLimit (2 ms)
+[----------] 1 test from SearchServerTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.OrModeAndKLimit" end time: Dec 06 18:14 JST
+"SearchServerTest.OrModeAndKLimit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+244/344 Testing: SearchServerTest.BadParametersAre400WithoutEchoingInput
+244/344 Test: SearchServerTest.BadParametersAre400WithoutEchoingInput
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.BadParametersAre400WithoutEchoingInput" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.BadParametersAre400WithoutEchoingInput" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.BadParametersAre400WithoutEchoingInput
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.BadParametersAre400WithoutEchoingInput
+[       OK ] SearchServerTest.BadParametersAre400WithoutEchoingInput (3 ms)
+[----------] 1 test from SearchServerTest (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (3 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.BadParametersAre400WithoutEchoingInput" end time: Dec 06 18:14 JST
+"SearchServerTest.BadParametersAre400WithoutEchoingInput" time elapsed: 00:00:00
+----------------------------------------------------------
+
+245/344 Testing: SearchServerTest.RoutingAndMethods
+245/344 Test: SearchServerTest.RoutingAndMethods
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.RoutingAndMethods" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.RoutingAndMethods" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.RoutingAndMethods
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.RoutingAndMethods
+[       OK ] SearchServerTest.RoutingAndMethods (4 ms)
+[----------] 1 test from SearchServerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.RoutingAndMethods" end time: Dec 06 18:14 JST
+"SearchServerTest.RoutingAndMethods" time elapsed: 00:00:00
+----------------------------------------------------------
+
+246/344 Testing: SearchServerTest.StatsEndpoint
+246/344 Test: SearchServerTest.StatsEndpoint
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.StatsEndpoint" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.StatsEndpoint" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.StatsEndpoint
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.StatsEndpoint
+[       OK ] SearchServerTest.StatsEndpoint (2 ms)
+[----------] 1 test from SearchServerTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.StatsEndpoint" end time: Dec 06 18:14 JST
+"SearchServerTest.StatsEndpoint" time elapsed: 00:00:00
+----------------------------------------------------------
+
+247/344 Testing: SearchServerTest.DemoPageIsSafeByConstruction
+247/344 Test: SearchServerTest.DemoPageIsSafeByConstruction
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.DemoPageIsSafeByConstruction" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.DemoPageIsSafeByConstruction" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.DemoPageIsSafeByConstruction
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.DemoPageIsSafeByConstruction
+[       OK ] SearchServerTest.DemoPageIsSafeByConstruction (2 ms)
+[----------] 1 test from SearchServerTest (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (2 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.DemoPageIsSafeByConstruction" end time: Dec 06 18:14 JST
+"SearchServerTest.DemoPageIsSafeByConstruction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+248/344 Testing: SearchServerTest.MalformedRequestsGetErrorsNotCrashes
+248/344 Test: SearchServerTest.MalformedRequestsGetErrorsNotCrashes
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.MalformedRequestsGetErrorsNotCrashes" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.MalformedRequestsGetErrorsNotCrashes" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.MalformedRequestsGetErrorsNotCrashes
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.MalformedRequestsGetErrorsNotCrashes
+[       OK ] SearchServerTest.MalformedRequestsGetErrorsNotCrashes (4 ms)
+[----------] 1 test from SearchServerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.MalformedRequestsGetErrorsNotCrashes" end time: Dec 06 18:14 JST
+"SearchServerTest.MalformedRequestsGetErrorsNotCrashes" time elapsed: 00:00:00
+----------------------------------------------------------
+
+249/344 Testing: SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped
+249/344 Test: SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped
+[       OK ] SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped (812 ms)
+[----------] 1 test from SearchServerTest (812 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (812 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.82 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped" end time: Dec 06 18:14 JST
+"SearchServerTest.SlowRequestGets408AndIdleConnectionsAreDropped" time elapsed: 00:00:00
+----------------------------------------------------------
+
+250/344 Testing: SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork
+250/344 Test: SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork
+[       OK ] SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork (38 ms)
+[----------] 1 test from SearchServerTest (38 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (39 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork" end time: Dec 06 18:14 JST
+"SearchServerTest.RequestsArrivingInPiecesOrHalfClosedStillWork" time elapsed: 00:00:00
+----------------------------------------------------------
+
+251/344 Testing: SearchServerTest.ClientsThatLeaveEarlyDoNotHurt
+251/344 Test: SearchServerTest.ClientsThatLeaveEarlyDoNotHurt
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.ClientsThatLeaveEarlyDoNotHurt" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.ClientsThatLeaveEarlyDoNotHurt" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.ClientsThatLeaveEarlyDoNotHurt
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.ClientsThatLeaveEarlyDoNotHurt
+[       OK ] SearchServerTest.ClientsThatLeaveEarlyDoNotHurt (11 ms)
+[----------] 1 test from SearchServerTest (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (12 ms total)
 [  PASSED  ] 1 test.
 <end of output>
 Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously" end time: Nov 30 15:50 JST
-"AsyncHttpTest.HttpsDisabledIsRejectedAsynchronously" time elapsed: 00:00:00
+"SearchServerTest.ClientsThatLeaveEarlyDoNotHurt" end time: Dec 06 18:14 JST
+"SearchServerTest.ClientsThatLeaveEarlyDoNotHurt" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-71/123 Testing: RedisTest.AsyncCrawlerRunsOnRedisFrontier
-71/123 Test: RedisTest.AsyncCrawlerRunsOnRedisFrontier
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/redis_store_test" "--gtest_filter=RedisTest.AsyncCrawlerRunsOnRedisFrontier" "--gtest_also_run_disabled_tests"
+252/344 Testing: SearchServerTest.ConnectionLimitIsEnforced
+252/344 Test: SearchServerTest.ConnectionLimitIsEnforced
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.ConnectionLimitIsEnforced" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"RedisTest.AsyncCrawlerRunsOnRedisFrontier" start time: Nov 30 15:50 JST
+"SearchServerTest.ConnectionLimitIsEnforced" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = RedisTest.AsyncCrawlerRunsOnRedisFrontier
+Note: Google Test filter = SearchServerTest.ConnectionLimitIsEnforced
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from RedisTest
-[ RUN      ] RedisTest.AsyncCrawlerRunsOnRedisFrontier
-/home/davidcopperfield/CLionProjects/minicrawler/tests/redis_store_test.cpp:33: Skipped
-set MC_TEST_REDIS=1 (and MC_REDIS_HOST/PORT/PASS if needed) to run Redis tests
-
-[  SKIPPED ] RedisTest.AsyncCrawlerRunsOnRedisFrontier (0 ms)
-[----------] 1 test from RedisTest (0 ms total)
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.ConnectionLimitIsEnforced
+[       OK ] SearchServerTest.ConnectionLimitIsEnforced (12 ms)
+[----------] 1 test from SearchServerTest (12 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
-[  PASSED  ] 0 tests.
-[  SKIPPED ] 1 test, listed below:
-[  SKIPPED ] RedisTest.AsyncCrawlerRunsOnRedisFrontier
-<end of output>
-Test time =   0.01 sec
-----------------------------------------------------------
-Test Pass Reason:
-Skip regular expression found in output. Regex=[\[  SKIPPED \]]
-"RedisTest.AsyncCrawlerRunsOnRedisFrontier" end time: Nov 30 15:50 JST
-"RedisTest.AsyncCrawlerRunsOnRedisFrontier" time elapsed: 00:00:00
-----------------------------------------------------------
-
-77/123 Testing: RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue
-77/123 Test: RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/redis_store_test" "--gtest_filter=RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from RedisTest
-[ RUN      ] RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue
-/home/davidcopperfield/CLionProjects/minicrawler/tests/redis_store_test.cpp:33: Skipped
-set MC_TEST_REDIS=1 (and MC_REDIS_HOST/PORT/PASS if needed) to run Redis tests
-
-[  SKIPPED ] RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue (0 ms)
-[----------] 1 test from RedisTest (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
-[  PASSED  ] 0 tests.
-[  SKIPPED ] 1 test, listed below:
-[  SKIPPED ] RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue
-<end of output>
-Test time =   0.01 sec
-----------------------------------------------------------
-Test Pass Reason:
-Skip regular expression found in output. Regex=[\[  SKIPPED \]]
-"RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue" end time: Nov 30 15:50 JST
-"RedisTest.AsyncCrawlerRetriesThroughTheRedisDelayedQueue" time elapsed: 00:00:00
-----------------------------------------------------------
-
-104/123 Testing: TlsTest.GetOverTls
-104/123 Test: TlsTest.GetOverTls
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.GetOverTls" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.GetOverTls" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.GetOverTls
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.GetOverTls
-[       OK ] TlsTest.GetOverTls (62 ms)
-[----------] 1 test from TlsTest (62 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (63 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.GetOverTls" end time: Nov 30 15:50 JST
-"TlsTest.GetOverTls" time elapsed: 00:00:00
-----------------------------------------------------------
-
-105/123 Testing: TlsTest.LargeBodySpansManyTlsRecords
-105/123 Test: TlsTest.LargeBodySpansManyTlsRecords
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.LargeBodySpansManyTlsRecords" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.LargeBodySpansManyTlsRecords" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.LargeBodySpansManyTlsRecords
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.LargeBodySpansManyTlsRecords
-[       OK ] TlsTest.LargeBodySpansManyTlsRecords (65 ms)
-[----------] 1 test from TlsTest (65 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (65 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.08 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.LargeBodySpansManyTlsRecords" end time: Nov 30 15:50 JST
-"TlsTest.LargeBodySpansManyTlsRecords" time elapsed: 00:00:00
-----------------------------------------------------------
-
-106/123 Testing: TlsTest.UntrustedCertificateIsRejected
-106/123 Test: TlsTest.UntrustedCertificateIsRejected
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.UntrustedCertificateIsRejected" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.UntrustedCertificateIsRejected" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.UntrustedCertificateIsRejected
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.UntrustedCertificateIsRejected
-[       OK ] TlsTest.UntrustedCertificateIsRejected (60 ms)
-[----------] 1 test from TlsTest (60 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (60 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.UntrustedCertificateIsRejected" end time: Nov 30 15:50 JST
-"TlsTest.UntrustedCertificateIsRejected" time elapsed: 00:00:00
-----------------------------------------------------------
-
-107/123 Testing: TlsTest.HostnameMismatchIsRejected
-107/123 Test: TlsTest.HostnameMismatchIsRejected
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.HostnameMismatchIsRejected" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.HostnameMismatchIsRejected" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.HostnameMismatchIsRejected
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.HostnameMismatchIsRejected
-[       OK ] TlsTest.HostnameMismatchIsRejected (59 ms)
-[----------] 1 test from TlsTest (59 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (59 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.HostnameMismatchIsRejected" end time: Nov 30 15:50 JST
-"TlsTest.HostnameMismatchIsRejected" time elapsed: 00:00:00
-----------------------------------------------------------
-
-108/123 Testing: TlsTest.InsecureModeSkipsVerification
-108/123 Test: TlsTest.InsecureModeSkipsVerification
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.InsecureModeSkipsVerification" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.InsecureModeSkipsVerification" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.InsecureModeSkipsVerification
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.InsecureModeSkipsVerification
-[       OK ] TlsTest.InsecureModeSkipsVerification (60 ms)
-[----------] 1 test from TlsTest (60 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (60 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.07 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.InsecureModeSkipsVerification" end time: Nov 30 15:50 JST
-"TlsTest.InsecureModeSkipsVerification" time elapsed: 00:00:00
-----------------------------------------------------------
-
-109/123 Testing: TlsTest.PlainServerNeverAnswersTheHandshake
-109/123 Test: TlsTest.PlainServerNeverAnswersTheHandshake
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.PlainServerNeverAnswersTheHandshake" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.PlainServerNeverAnswersTheHandshake" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.PlainServerNeverAnswersTheHandshake
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.PlainServerNeverAnswersTheHandshake
-[       OK ] TlsTest.PlainServerNeverAnswersTheHandshake (1070 ms)
-[----------] 1 test from TlsTest (1070 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (1071 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   1.08 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.PlainServerNeverAnswersTheHandshake" end time: Nov 30 15:50 JST
-"TlsTest.PlainServerNeverAnswersTheHandshake" time elapsed: 00:00:01
-----------------------------------------------------------
-
-110/123 Testing: TlsTest.ManyConcurrentHandshakesOnOneThread
-110/123 Test: TlsTest.ManyConcurrentHandshakesOnOneThread
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.ManyConcurrentHandshakesOnOneThread" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.ManyConcurrentHandshakesOnOneThread" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.ManyConcurrentHandshakesOnOneThread
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.ManyConcurrentHandshakesOnOneThread
-[       OK ] TlsTest.ManyConcurrentHandshakesOnOneThread (124 ms)
-[----------] 1 test from TlsTest (124 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (125 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.14 sec
-----------------------------------------------------------
-Test Passed.
-"TlsTest.ManyConcurrentHandshakesOnOneThread" end time: Nov 30 15:50 JST
-"TlsTest.ManyConcurrentHandshakesOnOneThread" time elapsed: 00:00:00
-----------------------------------------------------------
-
-111/123 Testing: TlsTest.HttpsDisabledFailsAsynchronously
-111/123 Test: TlsTest.HttpsDisabledFailsAsynchronously
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.HttpsDisabledFailsAsynchronously" "--gtest_also_run_disabled_tests"
-Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.HttpsDisabledFailsAsynchronously" start time: Nov 30 15:50 JST
-Output:
-----------------------------------------------------------
-Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.HttpsDisabledFailsAsynchronously
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.HttpsDisabledFailsAsynchronously
-[       OK ] TlsTest.HttpsDisabledFailsAsynchronously (20 ms)
-[----------] 1 test from TlsTest (20 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (20 ms total)
+[==========] 1 test from 1 test suite ran. (13 ms total)
 [  PASSED  ] 1 test.
 <end of output>
 Test time =   0.03 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsTest.HttpsDisabledFailsAsynchronously" end time: Nov 30 15:50 JST
-"TlsTest.HttpsDisabledFailsAsynchronously" time elapsed: 00:00:00
+"SearchServerTest.ConnectionLimitIsEnforced" end time: Dec 06 18:14 JST
+"SearchServerTest.ConnectionLimitIsEnforced" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-112/123 Testing: TlsTest.HostHeaderUsesTheSchemeDefaultPort
-112/123 Test: TlsTest.HostHeaderUsesTheSchemeDefaultPort
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsTest.HostHeaderUsesTheSchemeDefaultPort" "--gtest_also_run_disabled_tests"
+253/344 Testing: SearchServerTest.ManyConcurrentClients
+253/344 Test: SearchServerTest.ManyConcurrentClients
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.ManyConcurrentClients" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsTest.HostHeaderUsesTheSchemeDefaultPort" start time: Nov 30 15:50 JST
+"SearchServerTest.ManyConcurrentClients" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsTest.HostHeaderUsesTheSchemeDefaultPort
+Note: Google Test filter = SearchServerTest.ManyConcurrentClients
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from TlsTest
-[ RUN      ] TlsTest.HostHeaderUsesTheSchemeDefaultPort
-[       OK ] TlsTest.HostHeaderUsesTheSchemeDefaultPort (0 ms)
-[----------] 1 test from TlsTest (0 ms total)
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.ManyConcurrentClients
+[       OK ] SearchServerTest.ManyConcurrentClients (39 ms)
+[----------] 1 test from SearchServerTest (39 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (39 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.ManyConcurrentClients" end time: Dec 06 18:14 JST
+"SearchServerTest.ManyConcurrentClients" time elapsed: 00:00:00
+----------------------------------------------------------
+
+254/344 Testing: SearchServerTest.FullQueueIsAnsweredWith503
+254/344 Test: SearchServerTest.FullQueueIsAnsweredWith503
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.FullQueueIsAnsweredWith503" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.FullQueueIsAnsweredWith503" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.FullQueueIsAnsweredWith503
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.FullQueueIsAnsweredWith503
+[       OK ] SearchServerTest.FullQueueIsAnsweredWith503 (608 ms)
+[----------] 1 test from SearchServerTest (608 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (608 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.FullQueueIsAnsweredWith503" end time: Dec 06 18:14 JST
+"SearchServerTest.FullQueueIsAnsweredWith503" time elapsed: 00:00:00
+----------------------------------------------------------
+
+255/344 Testing: SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped
+255/344 Test: SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped
+[       OK ] SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped (809 ms)
+[----------] 1 test from SearchServerTest (809 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (810 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.83 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped" end time: Dec 06 18:14 JST
+"SearchServerTest.WorkTimeoutGives504AndTheLateResultIsDropped" time elapsed: 00:00:00
+----------------------------------------------------------
+
+256/344 Testing: SearchServerTest.HotReloadSwapsTheIndex
+256/344 Test: SearchServerTest.HotReloadSwapsTheIndex
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.HotReloadSwapsTheIndex" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.HotReloadSwapsTheIndex" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.HotReloadSwapsTheIndex
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.HotReloadSwapsTheIndex
+[server] index reloaded
+[       OK ] SearchServerTest.HotReloadSwapsTheIndex (4 ms)
+[----------] 1 test from SearchServerTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.HotReloadSwapsTheIndex" end time: Dec 06 18:14 JST
+"SearchServerTest.HotReloadSwapsTheIndex" time elapsed: 00:00:00
+----------------------------------------------------------
+
+257/344 Testing: SearchServerTest.FailedReloadKeepsTheOldIndex
+257/344 Test: SearchServerTest.FailedReloadKeepsTheOldIndex
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.FailedReloadKeepsTheOldIndex" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.FailedReloadKeepsTheOldIndex" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.FailedReloadKeepsTheOldIndex
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.FailedReloadKeepsTheOldIndex
+[server] reload failed, keeping the old index: boom
+[       OK ] SearchServerTest.FailedReloadKeepsTheOldIndex (13 ms)
+[----------] 1 test from SearchServerTest (13 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (13 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.FailedReloadKeepsTheOldIndex" end time: Dec 06 18:14 JST
+"SearchServerTest.FailedReloadKeepsTheOldIndex" time elapsed: 00:00:00
+----------------------------------------------------------
+
+258/344 Testing: SearchServerTest.ThrowingLoaderDoesNotKillTheServer
+258/344 Test: SearchServerTest.ThrowingLoaderDoesNotKillTheServer
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.ThrowingLoaderDoesNotKillTheServer" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.ThrowingLoaderDoesNotKillTheServer" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.ThrowingLoaderDoesNotKillTheServer
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.ThrowingLoaderDoesNotKillTheServer
+[server] reload failed, keeping the old index: bad file
+[       OK ] SearchServerTest.ThrowingLoaderDoesNotKillTheServer (12 ms)
+[----------] 1 test from SearchServerTest (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (13 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.ThrowingLoaderDoesNotKillTheServer" end time: Dec 06 18:14 JST
+"SearchServerTest.ThrowingLoaderDoesNotKillTheServer" time elapsed: 00:00:00
+----------------------------------------------------------
+
+259/344 Testing: SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload
+259/344 Test: SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload
+[server] index reloaded
+[       OK ] SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload (306 ms)
+[----------] 1 test from SearchServerTest (306 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (307 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload" end time: Dec 06 18:14 JST
+"SearchServerTest.InFlightRequestsKeepTheirSnapshotAcrossAReload" time elapsed: 00:00:00
+----------------------------------------------------------
+
+260/344 Testing: SearchServerTest.ShutdownLetsInFlightRequestsFinish
+260/344 Test: SearchServerTest.ShutdownLetsInFlightRequestsFinish
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.ShutdownLetsInFlightRequestsFinish" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.ShutdownLetsInFlightRequestsFinish" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.ShutdownLetsInFlightRequestsFinish
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.ShutdownLetsInFlightRequestsFinish
+[       OK ] SearchServerTest.ShutdownLetsInFlightRequestsFinish (304 ms)
+[----------] 1 test from SearchServerTest (304 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (305 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.32 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.ShutdownLetsInFlightRequestsFinish" end time: Dec 06 18:14 JST
+"SearchServerTest.ShutdownLetsInFlightRequestsFinish" time elapsed: 00:00:00
+----------------------------------------------------------
+
+261/344 Testing: SearchServerTest.PhraseQueriesOverHttp
+261/344 Test: SearchServerTest.PhraseQueriesOverHttp
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.PhraseQueriesOverHttp" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.PhraseQueriesOverHttp" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.PhraseQueriesOverHttp
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.PhraseQueriesOverHttp
+[       OK ] SearchServerTest.PhraseQueriesOverHttp (4 ms)
+[----------] 1 test from SearchServerTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.PhraseQueriesOverHttp" end time: Dec 06 18:14 JST
+"SearchServerTest.PhraseQueriesOverHttp" time elapsed: 00:00:00
+----------------------------------------------------------
+
+262/344 Testing: SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments
+262/344 Test: SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/search_server_test" "--gtest_filter=SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearchServerTest
+[ RUN      ] SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments
+[server] index reloaded
+[       OK ] SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments (28 ms)
+[----------] 1 test from SearchServerTest (28 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (28 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments" end time: Dec 06 18:14 JST
+"SearchServerTest.HotReloadFromASegmentDirectoryReusesUnchangedSegments" time elapsed: 00:00:00
+----------------------------------------------------------
+
+315/344 Testing: DirTest.NothingIsVisibleUntilTheFirstCommit
+315/344 Test: DirTest.NothingIsVisibleUntilTheFirstCommit
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.NothingIsVisibleUntilTheFirstCommit" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.NothingIsVisibleUntilTheFirstCommit" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.NothingIsVisibleUntilTheFirstCommit
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.NothingIsVisibleUntilTheFirstCommit
+[       OK ] DirTest.NothingIsVisibleUntilTheFirstCommit (8 ms)
+[----------] 1 test from DirTest (8 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (8 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.NothingIsVisibleUntilTheFirstCommit" end time: Dec 06 18:14 JST
+"DirTest.NothingIsVisibleUntilTheFirstCommit" time elapsed: 00:00:00
+----------------------------------------------------------
+
+316/344 Testing: DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing
+316/344 Test: DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing
+[       OK ] DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing (13 ms)
+[----------] 1 test from DirTest (13 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (13 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing" end time: Dec 06 18:14 JST
+"DirTest.UncommittedChangesStayInvisibleAndCommitIsAllOrNothing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+317/344 Testing: DirTest.ReplacingAUrlMarksTheOldVersionDeleted
+317/344 Test: DirTest.ReplacingAUrlMarksTheOldVersionDeleted
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.ReplacingAUrlMarksTheOldVersionDeleted" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.ReplacingAUrlMarksTheOldVersionDeleted" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.ReplacingAUrlMarksTheOldVersionDeleted
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.ReplacingAUrlMarksTheOldVersionDeleted
+[       OK ] DirTest.ReplacingAUrlMarksTheOldVersionDeleted (15 ms)
+[----------] 1 test from DirTest (15 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (15 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.ReplacingAUrlMarksTheOldVersionDeleted" end time: Dec 06 18:14 JST
+"DirTest.ReplacingAUrlMarksTheOldVersionDeleted" time elapsed: 00:00:00
+----------------------------------------------------------
+
+318/344 Testing: DirTest.PendingReplacementsAndRemovals
+318/344 Test: DirTest.PendingReplacementsAndRemovals
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.PendingReplacementsAndRemovals" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.PendingReplacementsAndRemovals" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.PendingReplacementsAndRemovals
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.PendingReplacementsAndRemovals
+[       OK ] DirTest.PendingReplacementsAndRemovals (7 ms)
+[----------] 1 test from DirTest (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (7 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.PendingReplacementsAndRemovals" end time: Dec 06 18:14 JST
+"DirTest.PendingReplacementsAndRemovals" time elapsed: 00:00:00
+----------------------------------------------------------
+
+319/344 Testing: DirTest.CommitsWithoutChangesDoNotCreateGenerations
+319/344 Test: DirTest.CommitsWithoutChangesDoNotCreateGenerations
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.CommitsWithoutChangesDoNotCreateGenerations" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.CommitsWithoutChangesDoNotCreateGenerations" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.CommitsWithoutChangesDoNotCreateGenerations
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.CommitsWithoutChangesDoNotCreateGenerations
+[       OK ] DirTest.CommitsWithoutChangesDoNotCreateGenerations (9 ms)
+[----------] 1 test from DirTest (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (9 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.CommitsWithoutChangesDoNotCreateGenerations" end time: Dec 06 18:14 JST
+"DirTest.CommitsWithoutChangesDoNotCreateGenerations" time elapsed: 00:00:00
+----------------------------------------------------------
+
+320/344 Testing: DirTest.DeletesAreMarksUntilAMergeRemovesThem
+320/344 Test: DirTest.DeletesAreMarksUntilAMergeRemovesThem
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.DeletesAreMarksUntilAMergeRemovesThem" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.DeletesAreMarksUntilAMergeRemovesThem" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.DeletesAreMarksUntilAMergeRemovesThem
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.DeletesAreMarksUntilAMergeRemovesThem
+[       OK ] DirTest.DeletesAreMarksUntilAMergeRemovesThem (16 ms)
+[----------] 1 test from DirTest (16 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (16 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.DeletesAreMarksUntilAMergeRemovesThem" end time: Dec 06 18:14 JST
+"DirTest.DeletesAreMarksUntilAMergeRemovesThem" time elapsed: 00:00:00
+----------------------------------------------------------
+
+321/344 Testing: DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped
+321/344 Test: DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped
+[       OK ] DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped (11 ms)
+[----------] 1 test from DirTest (11 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (11 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped" end time: Dec 06 18:14 JST
+"DirTest.MostlyDeletedSegmentsAreCompactedAndFullyDeletedOnesDropped" time elapsed: 00:00:00
+----------------------------------------------------------
+
+322/344 Testing: DirTest.OldFilesAreKeptForOneGenerationThenCollected
+322/344 Test: DirTest.OldFilesAreKeptForOneGenerationThenCollected
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.OldFilesAreKeptForOneGenerationThenCollected" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.OldFilesAreKeptForOneGenerationThenCollected" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.OldFilesAreKeptForOneGenerationThenCollected
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.OldFilesAreKeptForOneGenerationThenCollected
+[       OK ] DirTest.OldFilesAreKeptForOneGenerationThenCollected (23 ms)
+[----------] 1 test from DirTest (23 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (23 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.OldFilesAreKeptForOneGenerationThenCollected" end time: Dec 06 18:14 JST
+"DirTest.OldFilesAreKeptForOneGenerationThenCollected" time elapsed: 00:00:00
+----------------------------------------------------------
+
+323/344 Testing: DirTest.MergingKeepsTheSegmentCountBounded
+323/344 Test: DirTest.MergingKeepsTheSegmentCountBounded
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.MergingKeepsTheSegmentCountBounded" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.MergingKeepsTheSegmentCountBounded" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.MergingKeepsTheSegmentCountBounded
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.MergingKeepsTheSegmentCountBounded
+[       OK ] DirTest.MergingKeepsTheSegmentCountBounded (85 ms)
+[----------] 1 test from DirTest (85 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (86 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.MergingKeepsTheSegmentCountBounded" end time: Dec 06 18:14 JST
+"DirTest.MergingKeepsTheSegmentCountBounded" time elapsed: 00:00:00
+----------------------------------------------------------
+
+324/344 Testing: DirTest.ReopeningRestoresTheStateAndTheUrlMap
+324/344 Test: DirTest.ReopeningRestoresTheStateAndTheUrlMap
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.ReopeningRestoresTheStateAndTheUrlMap" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.ReopeningRestoresTheStateAndTheUrlMap" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.ReopeningRestoresTheStateAndTheUrlMap
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.ReopeningRestoresTheStateAndTheUrlMap
+[       OK ] DirTest.ReopeningRestoresTheStateAndTheUrlMap (26 ms)
+[----------] 1 test from DirTest (26 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (26 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.ReopeningRestoresTheStateAndTheUrlMap" end time: Dec 06 18:14 JST
+"DirTest.ReopeningRestoresTheStateAndTheUrlMap" time elapsed: 00:00:00
+----------------------------------------------------------
+
+325/344 Testing: DirTest.OnlyOneWriterAtATime
+325/344 Test: DirTest.OnlyOneWriterAtATime
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.OnlyOneWriterAtATime" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.OnlyOneWriterAtATime" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.OnlyOneWriterAtATime
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.OnlyOneWriterAtATime
+[       OK ] DirTest.OnlyOneWriterAtATime (0 ms)
+[----------] 1 test from DirTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.OnlyOneWriterAtATime" end time: Dec 06 18:14 JST
+"DirTest.OnlyOneWriterAtATime" time elapsed: 00:00:00
+----------------------------------------------------------
+
+326/344 Testing: DirTest.FailedCommitChangesNothingAndCanBeRetried
+326/344 Test: DirTest.FailedCommitChangesNothingAndCanBeRetried
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.FailedCommitChangesNothingAndCanBeRetried" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.FailedCommitChangesNothingAndCanBeRetried" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.FailedCommitChangesNothingAndCanBeRetried
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.FailedCommitChangesNothingAndCanBeRetried
+[       OK ] DirTest.FailedCommitChangesNothingAndCanBeRetried (4 ms)
+[----------] 1 test from DirTest (4 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (4 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.FailedCommitChangesNothingAndCanBeRetried" end time: Dec 06 18:14 JST
+"DirTest.FailedCommitChangesNothingAndCanBeRetried" time elapsed: 00:00:00
+----------------------------------------------------------
+
+327/344 Testing: DirTest.GarbageFromACrashedWriterIsCleanedUp
+327/344 Test: DirTest.GarbageFromACrashedWriterIsCleanedUp
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.GarbageFromACrashedWriterIsCleanedUp" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.GarbageFromACrashedWriterIsCleanedUp" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.GarbageFromACrashedWriterIsCleanedUp
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.GarbageFromACrashedWriterIsCleanedUp
+[       OK ] DirTest.GarbageFromACrashedWriterIsCleanedUp (0 ms)
+[----------] 1 test from DirTest (0 ms total)
 
 [----------] Global test environment tear-down
 [==========] 1 test from 1 test suite ran. (0 ms total)
@@ -1060,143 +973,170 @@ Note: Google Test filter = TlsTest.HostHeaderUsesTheSchemeDefaultPort
 Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsTest.HostHeaderUsesTheSchemeDefaultPort" end time: Nov 30 15:50 JST
-"TlsTest.HostHeaderUsesTheSchemeDefaultPort" time elapsed: 00:00:00
+"DirTest.GarbageFromACrashedWriterIsCleanedUp" end time: Dec 06 18:14 JST
+"DirTest.GarbageFromACrashedWriterIsCleanedUp" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-113/123 Testing: TlsCrawlerTest.CrawlsAWholeHttpsSite
-113/123 Test: TlsCrawlerTest.CrawlsAWholeHttpsSite
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsCrawlerTest.CrawlsAWholeHttpsSite" "--gtest_also_run_disabled_tests"
+328/344 Testing: DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange
+328/344 Test: DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsCrawlerTest.CrawlsAWholeHttpsSite" start time: Nov 30 15:50 JST
+"DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsCrawlerTest.CrawlsAWholeHttpsSite
+Note: Google Test filter = DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from TlsCrawlerTest
-[ RUN      ] TlsCrawlerTest.CrawlsAWholeHttpsSite
-[       OK ] TlsCrawlerTest.CrawlsAWholeHttpsSite (111 ms)
-[----------] 1 test from TlsCrawlerTest (111 ms total)
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange
+[       OK ] DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange (12 ms)
+[----------] 1 test from DirTest (12 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (112 ms total)
+[==========] 1 test from 1 test suite ran. (12 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.12 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsCrawlerTest.CrawlsAWholeHttpsSite" end time: Nov 30 15:50 JST
-"TlsCrawlerTest.CrawlsAWholeHttpsSite" time elapsed: 00:00:00
+"DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange" end time: Dec 06 18:14 JST
+"DirTest.ReaderReusesSegmentsAndDeleteFilesThatDidNotChange" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-114/123 Testing: TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo
-114/123 Test: TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo" "--gtest_also_run_disabled_tests"
+329/344 Testing: DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory
+329/344 Test: DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo" start time: Nov 30 15:50 JST
+"DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo
+Note: Google Test filter = DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from TlsCrawlerTest
-[ RUN      ] TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo
-[       OK ] TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo (65 ms)
-[----------] 1 test from TlsCrawlerTest (65 ms total)
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory
+[       OK ] DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory (6 ms)
+[----------] 1 test from DirTest (6 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (66 ms total)
+[==========] 1 test from 1 test suite ran. (6 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.08 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo" end time: Nov 30 15:50 JST
-"TlsCrawlerTest.RobotsTxtIsFetchedOverHttpsToo" time elapsed: 00:00:00
+"DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory" end time: Dec 06 18:14 JST
+"DirTest.ChecksumsStopAReaderFromReusingASegmentOfAReplacedDirectory" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-115/123 Testing: TlsCrawlerTest.CertificateErrorsAreNotRetried
-115/123 Test: TlsCrawlerTest.CertificateErrorsAreNotRetried
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsCrawlerTest.CertificateErrorsAreNotRetried" "--gtest_also_run_disabled_tests"
+330/344 Testing: DirTest.CorruptionAndMissingFilesAreDetected
+330/344 Test: DirTest.CorruptionAndMissingFilesAreDetected
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.CorruptionAndMissingFilesAreDetected" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsCrawlerTest.CertificateErrorsAreNotRetried" start time: Nov 30 15:50 JST
+"DirTest.CorruptionAndMissingFilesAreDetected" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsCrawlerTest.CertificateErrorsAreNotRetried
+Note: Google Test filter = DirTest.CorruptionAndMissingFilesAreDetected
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from TlsCrawlerTest
-[ RUN      ] TlsCrawlerTest.CertificateErrorsAreNotRetried
-[       OK ] TlsCrawlerTest.CertificateErrorsAreNotRetried (62 ms)
-[----------] 1 test from TlsCrawlerTest (62 ms total)
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.CorruptionAndMissingFilesAreDetected
+[       OK ] DirTest.CorruptionAndMissingFilesAreDetected (252 ms)
+[----------] 1 test from DirTest (252 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (62 ms total)
+[==========] 1 test from 1 test suite ran. (252 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.08 sec
+Test time =   0.26 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsCrawlerTest.CertificateErrorsAreNotRetried" end time: Nov 30 15:50 JST
-"TlsCrawlerTest.CertificateErrorsAreNotRetried" time elapsed: 00:00:00
+"DirTest.CorruptionAndMissingFilesAreDetected" end time: Dec 06 18:14 JST
+"DirTest.CorruptionAndMissingFilesAreDetected" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-116/123 Testing: TlsCrawlerTest.HttpRedirectToHttpsIsFollowed
-116/123 Test: TlsCrawlerTest.HttpRedirectToHttpsIsFollowed
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsCrawlerTest.HttpRedirectToHttpsIsFollowed" "--gtest_also_run_disabled_tests"
+331/344 Testing: DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly
+331/344 Test: DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsCrawlerTest.HttpRedirectToHttpsIsFollowed" start time: Nov 30 15:50 JST
+"DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsCrawlerTest.HttpRedirectToHttpsIsFollowed
+Note: Google Test filter = DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from TlsCrawlerTest
-[ RUN      ] TlsCrawlerTest.HttpRedirectToHttpsIsFollowed
-[       OK ] TlsCrawlerTest.HttpRedirectToHttpsIsFollowed (62 ms)
-[----------] 1 test from TlsCrawlerTest (62 ms total)
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly
+[       OK ] DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly (324 ms)
+[----------] 1 test from DirTest (324 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (62 ms total)
+[==========] 1 test from 1 test suite ran. (324 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.08 sec
+Test time =   0.35 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsCrawlerTest.HttpRedirectToHttpsIsFollowed" end time: Nov 30 15:50 JST
-"TlsCrawlerTest.HttpRedirectToHttpsIsFollowed" time elapsed: 00:00:00
+"DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly" end time: Dec 06 18:14 JST
+"DirTest.WithoutMergingTheDirectoryMatchesAMonolithExactly" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-117/123 Testing: TlsCrawlerTest.NoHttpsSkipsHttpsLinks
-117/123 Test: TlsCrawlerTest.NoHttpsSkipsHttpsLinks
-Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/tls_test" "--gtest_filter=TlsCrawlerTest.NoHttpsSkipsHttpsLinks" "--gtest_also_run_disabled_tests"
+332/344 Testing: DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith
+332/344 Test: DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith" "--gtest_also_run_disabled_tests"
 Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
-"TlsCrawlerTest.NoHttpsSkipsHttpsLinks" start time: Nov 30 15:50 JST
+"DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith" start time: Dec 06 18:14 JST
 Output:
 ----------------------------------------------------------
 Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = TlsCrawlerTest.NoHttpsSkipsHttpsLinks
+Note: Google Test filter = DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from TlsCrawlerTest
-[ RUN      ] TlsCrawlerTest.NoHttpsSkipsHttpsLinks
-[       OK ] TlsCrawlerTest.NoHttpsSkipsHttpsLinks (53 ms)
-[----------] 1 test from TlsCrawlerTest (53 ms total)
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith
+[       OK ] DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith (413 ms)
+[----------] 1 test from DirTest (413 ms total)
 
 [----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (53 ms total)
+[==========] 1 test from 1 test suite ran. (413 ms total)
 [  PASSED  ] 1 test.
 <end of output>
-Test time =   0.07 sec
+Test time =   0.42 sec
 ----------------------------------------------------------
 Test Passed.
-"TlsCrawlerTest.NoHttpsSkipsHttpsLinks" end time: Nov 30 15:50 JST
-"TlsCrawlerTest.NoHttpsSkipsHttpsLinks" time elapsed: 00:00:00
+"DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith" end time: Dec 06 18:14 JST
+"DirTest.WithAggressiveMergingEveryDocumentStillScoresExactlyLikeTheMonolith" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Nov 30 15:50 JST
+333/344 Testing: DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting
+333/344 Test: DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting
+Command: "/home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests/index_dir_test" "--gtest_filter=DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting" "--gtest_also_run_disabled_tests"
+Directory: /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/tests
+"DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting" start time: Dec 06 18:14 JST
+Output:
+----------------------------------------------------------
+Running main() from /home/davidcopperfield/CLionProjects/minicrawler/build-tsan/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DirTest
+[ RUN      ] DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting
+[       OK ] DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting (138 ms)
+[----------] 1 test from DirTest (138 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (138 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.15 sec
+----------------------------------------------------------
+Test Passed.
+"DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting" end time: Dec 06 18:14 JST
+"DirTest.ReadersNeverSeeATornStateWhileTheWriterKeepsCommitting" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 06 18:14 JST

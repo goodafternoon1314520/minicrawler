@@ -16,7 +16,7 @@
 
 #include "net/event_loop.h"
 #include "net/fd.h"
-#include "search/index.h"
+#include "search/searchable.h"
 #include "search/text_source.h"
 #include "server/http_parser.h"
 #include "server/http_reply.h"
@@ -57,11 +57,11 @@ namespace mc {
 // stop() 和 request_reload() 可以从任何线程调用（必须在 start() 成功之后）。
     class SearchServer {
     public:
-        using IndexLoader = std::function<bool(std::shared_ptr<const Index>* out, std::string* err)>;
+        using IndexLoader = std::function<bool(std::shared_ptr<const Searchable>* out, std::string* err)>;
         // 每个工作线程各调用一次，所以必须线程安全；返回的对象只被那一个线程使用
         using TextSourceFactory = std::function<std::unique_ptr<TextSource>()>;
 
-        SearchServer(ServerOptions opt, std::shared_ptr<const Index> index, IndexLoader loader = nullptr,
+        SearchServer(ServerOptions opt, std::shared_ptr<const Searchable> index, IndexLoader loader = nullptr,
                      TextSourceFactory texts = nullptr);
         ~SearchServer();  // 调用时 run() 必须已经返回
         SearchServer(const SearchServer&) = delete;
@@ -120,7 +120,7 @@ namespace mc {
         void worker_main();
         void reload_main();
         void wake();
-        std::shared_ptr<const Index> current_index() const;
+        std::shared_ptr<const Searchable> current_index() const;
         void stop_workers();
 
         ServerOptions opt_;
@@ -128,7 +128,7 @@ namespace mc {
         IndexLoader loader_;
 
         mutable std::mutex index_mu_;
-        std::shared_ptr<const Index> index_;
+        std::shared_ptr<const Searchable> index_;
 
         EventLoop loop_;
         Fd listen_fd_, wake_, spare_;

@@ -29,6 +29,10 @@ design notes in `docs/` explain every decision and trade-off.
   boilerplate-free text extraction, SHA-256 and simhash fingerprints, stored in a documents table (--documents).
 - **Search**: tokenizer (words + CJK bigrams), positional inverted index (delta+varint, checksummed, v1 files still
   load), BM25 ranking with a top-k heap, **phrase queries** (`"inverted index"`), **proximity bonus**, `mc-index` / `mc-search` tools.
+- **Incremental indexing**: immutable segments + per-segment delete marks + atomic `MANIFEST` generations
+  (`mc-seg add-dir | add-file | add-mysql | remove | merge | info`), background-style merge policy,
+  search over many segments with **global** BM25 statistics (results are bit-identical to a from-scratch rebuild),
+  SIGHUP reload that only reads the segments that changed (`mc-server --index-dir`).
 - **Search server**: epoll front end + worker pool, defensive HTTP request parser (bare LF / folding / body
   smuggling rejected), bounded queue with 503 back-pressure, per-phase timeouts (slowloris), lingering close,
   hot index reload on SIGHUP (atomic `shared_ptr` swap, old index kept on failure), JSON API with escaped output,
@@ -36,10 +40,16 @@ design notes in `docs/` explain every decision and trade-off.
 
 ### Search
 
+  ./build/mc-seg idx add-dir corpus --batch 1000       # create / extend an index directory
+  ./build/mc-seg idx remove file:///path/a.txt         # tombstone a document
+  ./build/mc-seg idx merge                             # compact everything into one segment
+  ./build/mc-server --index-dir idx --text-dir corpus --port 8080
+  kill -HUP $(pgrep mc-server)                         # pick up new commits, reading only new segments
   ./build/mc-index --out index.bin --from-mysql          # or --from-dir DIR
   ./build/mc-server --index index.bin --mysql-text --port 8080
   curl 'http://127.0.0.1:8080/search?q=hello&k=5&mode=or'
   kill -HUP $(pgrep mc-server)                            # reload index.bin without dropping requests
+  curl --get 'http://127.0.0.1:8080/search' --data-urlencode 'q="inverted index" bm25'
 
 Endpoints: `/search?q=&k=&mode=and|or&snippets=0|1`, `/health`, `/stats`, `/` (demo page).
 No authentication and no TLS: bind to localhost or put a reverse proxy in front.

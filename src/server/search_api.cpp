@@ -73,7 +73,7 @@ namespace mc {
         return true;
     }
 
-    std::string render_search_json(const Index& idx, TextSource* texts, const SearchParams& p, const ApiLimits& lim,
+    std::string render_search_json(const Searchable& idx, TextSource* texts, const SearchParams& p, const ApiLimits& lim,
                                    uint64_t* took_us) {
         const auto t0 = std::chrono::steady_clock::now();
         const SearchResult r = idx.search(p.q, p.k, p.mode, p.proximity);

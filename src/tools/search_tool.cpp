@@ -1,16 +1,19 @@
-// 用法: mc-search INDEX [-k N] [--or] [--no-prox] [查询词...]     没有查询词时，从标准输入逐行读取查询
+// 用法: mc-search INDEX_FILE_OR_DIR [-k N] [--or] [--no-prox] [查询词...]     没有查询词时，从标准输入逐行读取查询
 //   双引号包住的是短语：mc-search idx.bin '"inverted index"'
 #include <chrono>
 #include <cstdlib>
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
+#include <memory>
 #include <string>
 
 #include "search/index.h"
+#include "search/index_dir.h"
 
 namespace {
 
-    void run_query(const mc::Index& idx, const std::string& q, size_t k, mc::QueryMode mode, bool prox) {
+    void run_query(const mc::Searchable& idx, const std::string& q, size_t k, mc::QueryMode mode, bool prox) {
         const auto t0 = std::chrono::steady_clock::now();
         const mc::SearchResult r = idx.search(q, k, mode, prox);
         const double us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - t0).count();
@@ -50,23 +53,34 @@ int main(int argc, char** argv) {
         }
     }
     if (path.empty()) {
-        std::cerr << "usage: mc-search INDEX [-k N] [--or] [--no-prox] [QUERY...]\n";
+        std::cerr << "usage: mc-search INDEX_FILE_OR_DIR [-k N] [--or] [--no-prox] [QUERY...]\n";
         return 1;
     }
 
-    mc::Index idx;
+    std::shared_ptr<const mc::Searchable> idx;
     std::string err;
-    if (!mc::Index::load(path, &idx, &err)) {
-        std::cerr << "cannot load " << path << ": " << err << "\n";
-        return 2;
+    if (std::filesystem::is_directory(path)) {
+        std::shared_ptr<const mc::IndexSnapshot> snap;
+        if (!mc::read_index_dir(path, nullptr, &snap, &err)) {
+            std::cerr << "cannot load " << path << ": " << err << "\n";
+            return 2;
+        }
+        idx = snap;
+    } else {
+        auto one = std::make_shared<mc::Index>();
+        if (!mc::Index::load(path, one.get(), &err)) {
+            std::cerr << "cannot load " << path << ": " << err << "\n";
+            return 2;
+        }
+        idx = one;
     }
-    std::cerr << idx.num_docs() << " documents, " << idx.num_terms() << " terms, "
-              << (idx.has_positions() ? "with" : "WITHOUT") << " positions\n";
+    std::cerr << idx->num_docs() << " documents, " << idx->num_terms() << " terms, " << idx->num_segments()
+              << " segment(s), " << (idx->has_positions() ? "with" : "WITHOUT") << " positions\n";
 
     if (!query.empty()) {
-        run_query(idx, query, k, mode, prox);
+        run_query(*idx, query, k, mode, prox);
         return 0;
     }
     std::string line;
-    while (std::getline(std::cin, line)) run_query(idx, line, k, mode, prox);
+    while (std::getline(std::cin, line)) run_query(*idx, line, k, mode, prox);
 }

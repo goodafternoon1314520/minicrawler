@@ -50,6 +50,9 @@ add_library(mc_core
         src/search/snippet.cpp
         src/search/text_source.cpp
         src/search/query.cpp
+        src/search/delete_set.cpp
+        src/search/segments.cpp
+        src/search/index_dir.cpp
         src/server/url_codec.cpp
         src/server/http_parser.cpp
         src/server/http_reply.cpp
@@ -77,11 +80,13 @@ add_executable(mc-extract src/tools/extract.cpp)
 add_executable(mc-search src/tools/search_tool.cpp)
 add_executable(mc-index src/tools/index_tool.cpp)
 add_executable(mc-server src/tools/server_main.cpp)
+add_executable(mc-seg src/tools/segments_tool.cpp)
 target_link_libraries(minicrawler PRIVATE mc_core mc_storage)
 target_link_libraries(mc-extract PRIVATE mc_core)
 target_link_libraries(mc-search PRIVATE mc_core)
 target_link_libraries(mc-index PRIVATE mc_core mc_storage)
 target_link_libraries(mc-server PRIVATE mc_core mc_storage)
+target_link_libraries(mc-seg PRIVATE mc_core mc_storage)
 
 # 测试
 if (MC_BUILD_TESTS)

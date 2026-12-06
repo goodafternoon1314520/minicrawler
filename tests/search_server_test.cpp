@@ -17,6 +17,8 @@
 #include "search/index.h"
 #include "search/text_source.h"
 #include "server/search_server.h"
+#include "search/index_dir.h"
+#include "temp_dir.h"
 
 using namespace std::chrono_literals;
 
@@ -178,7 +180,7 @@ namespace {
 
     class Running {
     public:
-        explicit Running(mc::ServerOptions opt, std::shared_ptr<const mc::Index> idx = make_index(),
+        explicit Running(mc::ServerOptions opt, std::shared_ptr<const mc::Searchable> idx = make_index(),
                          mc::SearchServer::IndexLoader loader = nullptr,
                          mc::SearchServer::TextSourceFactory texts = map_texts())
                 : server(std::move(opt), std::move(idx), std::move(loader), std::move(texts)) {
@@ -492,7 +494,7 @@ TEST(SearchServerTest, HotReloadSwapsTheIndex) {
     const auto first = single("http://old/1", "old", "oldterm is here");
     const auto second = single("http://new/1", "new", "newterm is here");
     std::atomic<int> loads{0};
-    auto loader = [second, &loads](std::shared_ptr<const mc::Index>* out, std::string*) {
+    auto loader = [second, &loads](std::shared_ptr<const mc::Searchable>* out, std::string*) {
         ++loads;
         *out = second;
         return true;
@@ -511,7 +513,7 @@ TEST(SearchServerTest, HotReloadSwapsTheIndex) {
 }
 
 TEST(SearchServerTest, FailedReloadKeepsTheOldIndex) {
-    auto loader = [](std::shared_ptr<const mc::Index>*, std::string* err) {
+    auto loader = [](std::shared_ptr<const mc::Searchable>*, std::string* err) {
         *err = "boom";
         return false;
     };
@@ -525,7 +527,7 @@ TEST(SearchServerTest, FailedReloadKeepsTheOldIndex) {
 }
 
 TEST(SearchServerTest, ThrowingLoaderDoesNotKillTheServer) {
-    auto loader = [](std::shared_ptr<const mc::Index>*, std::string*) -> bool { throw std::runtime_error("bad file"); };
+    auto loader = [](std::shared_ptr<const mc::Searchable>*, std::string*) -> bool { throw std::runtime_error("bad file"); };
     Running s(opts(), single("http://old/1", "old", "oldterm is here"), loader, nullptr);
     ASSERT_TRUE(s.ok);
 
@@ -537,7 +539,7 @@ TEST(SearchServerTest, ThrowingLoaderDoesNotKillTheServer) {
 TEST(SearchServerTest, InFlightRequestsKeepTheirSnapshotAcrossAReload) {
     const auto first = single("http://old/1", "old", "oldterm is here");
     const auto second = single("http://new/1", "new", "newterm is here");
-    auto loader = [second](std::shared_ptr<const mc::Index>* out, std::string*) {
+    auto loader = [second](std::shared_ptr<const mc::Searchable>* out, std::string*) {
         *out = second;
         return true;
     };
@@ -589,4 +591,44 @@ TEST(SearchServerTest, PhraseQueriesOverHttp) {
 
     const Reply st = get(s.port(), "/stats");
     EXPECT_NE(st.body.find("\"positions\":true"), npos);
+}
+
+TEST(SearchServerTest, HotReloadFromASegmentDirectoryReusesUnchangedSegments) {
+    TempDir td;
+    std::unique_ptr<mc::IndexWriter> w;
+    std::string err;
+    ASSERT_TRUE(mc::IndexWriter::open(td.path, mc::WriterOptions(), &w, &err)) << err;
+    w->add("http://d/1", "one", "oldterm alpha");
+    ASSERT_TRUE(w->commit(&err)) << err;
+
+    auto last = std::make_shared<std::shared_ptr<const mc::IndexSnapshot>>();
+    auto reused = std::make_shared<std::atomic<size_t>>(0);
+    auto loaded = std::make_shared<std::atomic<size_t>>(0);
+    auto loader = [dir = td.path, last, reused, loaded](std::shared_ptr<const mc::Searchable>* out, std::string* e) {
+        std::shared_ptr<const mc::IndexSnapshot> snap;
+        mc::ReloadReport rep;
+        if (!mc::read_index_dir(dir, *last, &snap, e, &rep)) return false;
+        *last = snap;
+        *out = snap;
+        *reused += rep.reused;
+        *loaded += rep.loaded;
+        return true;
+    };
+    std::shared_ptr<const mc::Searchable> first;
+    ASSERT_TRUE(loader(&first, &err)) << err;  // 首次加载：读入 1 个段
+
+    Running s(opts(), first, loader, nullptr);
+    ASSERT_TRUE(s.ok);
+    EXPECT_EQ(total_of(get(s.port(), "/search?q=oldterm").body), 1);
+    EXPECT_NE(get(s.port(), "/stats").body.find("\"segments\":1"), npos);
+
+    w->add("http://d/2", "two", "newterm beta");
+    ASSERT_TRUE(w->commit(&err)) << err;  // 多了一个新段，第 1 个段原封不动
+    s.server.request_reload();
+    ASSERT_TRUE(wait_until([&] { return total_of(get(s.port(), "/search?q=newterm").body) == 1; }));
+
+    EXPECT_EQ(total_of(get(s.port(), "/search?q=oldterm").body), 1);  // 旧文档仍然能搜到
+    EXPECT_EQ(reused->load(), 1u);                                      // 第 1 个段直接复用，没有再读文件
+    EXPECT_EQ(loaded->load(), 2u);                                      // 首次加载 1 个 + 这次新增的 1 个
+    EXPECT_NE(get(s.port(), "/stats").body.find("\"segments\":2"), npos);
 }
