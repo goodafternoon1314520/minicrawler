@@ -37,6 +37,12 @@ design notes in `docs/` explain every decision and trade-off.
   smuggling rejected), bounded queue with 503 back-pressure, per-phase timeouts (slowloris), lingering close,
   hot index reload on SIGHUP (atomic `shared_ptr` swap, old index kept on failure), JSON API with escaped output,
   highlighted snippets, graceful shutdown.
+- **Continuous indexing**: `mc-indexd` follows the `documents` table with a (fetched_at, id) watermark committed
+  atomically with the documents, optional delete reconciliation with a mass-delete guard, and `mc-server --watch-ms`
+  picks up new index generations on its own.
+- **Near-duplicate folding**: 64-bit simhash stored per document (index format v3, v1/v2 still load);
+  `/search` folds near-duplicates under the top-ranked copy (`fold=0` to disable); `mc-dups` clusters the whole
+  index using a 4x16-bit banded lookup that is exact for Hamming distance <= 3.
 
 ### Search
 

@@ -95,6 +95,8 @@ namespace mc {
         uint64_t generation() const { return generation_; }
         std::shared_ptr<const IndexSnapshot> snapshot() const { return snapshot_; }  // 最近一次提交的状态
 
+        std::vector<std::string> urls() const;          // 已提交且活着的 + 待提交的
+
     private:
         struct Pending {
             std::string url, title, text;

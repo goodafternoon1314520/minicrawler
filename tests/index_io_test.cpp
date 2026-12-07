@@ -203,7 +203,7 @@ TEST(IndexIoTest, StructuralValidationBehindAValidChecksum) {
     }
     {
         ByteWriter w;
-        w.bytes(header(3));
+        w.bytes(header(4));
         w.varint(0);
         w.varint(0);
         EXPECT_FALSE(loads(seal(w.take()), &err));
@@ -298,10 +298,10 @@ TEST(IndexIoTest, Version1FilesStillLoadButHaveNoPositions) {
     EXPECT_THROW(idx.add("c", "", "x"), std::logic_error);
 }
 
-TEST(IndexIoTest, NewIndexesAreVersion2AndKeepPhraseAndProximityResults) {
+TEST(IndexIoTest, NewIndexesAreVersion3AndKeepPhraseAndProximityResults) {
     const Index a = sample();
     const std::string bytes = a.serialize();
-    EXPECT_EQ(static_cast<unsigned char>(bytes[4]), 2u);  // 魔数之后的版本号（小端）
+    EXPECT_EQ(static_cast<unsigned char>(bytes[4]), 3u);  // 魔数之后的版本号（小端）
 
     Index b;
     std::string err;
@@ -400,4 +400,32 @@ TEST(IndexIoTest, RandomVersion2BodiesWithAValidChecksumNeverCrash) {
         std::string err;
         if (Index::deserialize(seal(w.take()), &out, &err)) out.search("a \"b c\"", 5);  // 万一解析成功了，搜索也不能崩
     }
+}
+
+TEST(IndexIoTest, SimhashSurvivesTheRoundTripAndShortTextsHaveNone) {
+    Index a;
+    std::string longtext;
+    for (int i = 0; i < 40; ++i) longtext += "word" + std::to_string(i) + " ";  // 远超 128 字节
+    a.add("long", "", longtext);
+    a.add("short", "", "tiny");
+    EXPECT_NE(a.doc(0).simhash, 0u);
+    EXPECT_EQ(a.doc(1).simhash, 0u);  // 太短：未知
+
+    Index b;
+    std::string err;
+    ASSERT_TRUE(Index::deserialize(a.serialize(), &b, &err)) << err;
+    EXPECT_TRUE(b.has_simhash());
+    EXPECT_EQ(b.doc(0).simhash, a.doc(0).simhash);
+    EXPECT_EQ(b.doc(1).simhash, 0u);
+}
+
+TEST(IndexIoTest, Version2FilesStillLoadWithoutFingerprintsAndRoundTripAsVersion2) {
+    const std::string bytes = Craft2{}.build();  // 手工拼的版本 2 文件
+    Index idx;
+    std::string err;
+    ASSERT_TRUE(Index::deserialize(bytes, &idx, &err)) << err;
+    EXPECT_TRUE(idx.has_positions());
+    EXPECT_FALSE(idx.has_simhash());
+    EXPECT_EQ(idx.doc(0).simhash, 0u);
+    EXPECT_EQ(idx.serialize(), bytes);  // 原样写回版本 2，不会悄悄升级
 }

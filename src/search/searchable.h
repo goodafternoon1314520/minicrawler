@@ -13,6 +13,7 @@ namespace mc {
         std::string title;
         uint32_t length = 0;      // 加权词数：正文每个词算 1，标题每个词算 kTitleWeight
         uint32_t body_start = 0;  // 正文第一个词的位置；没有标题时是 0。小于它的位置属于标题
+        uint64_t simhash = 0;     // 近似重复检测用的指纹，0 = 未知（文本太短，或来自旧格式的文件）
     };
 
     struct Hit {
@@ -39,6 +40,8 @@ namespace mc {
         virtual size_t num_terms() const = 0;
         virtual bool has_positions() const = 0;
         virtual size_t num_segments() const { return 1; }
+        virtual uint32_t doc_slots() const = 0;             // 文档号空间的大小（已删除的文档也占着位置）
+        virtual bool is_live(uint32_t id) const { return id < doc_slots(); }
     };
 
 }  // namespace mc

@@ -29,7 +29,8 @@ namespace mc {
                 "  fetched_at   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,"
                 "  PRIMARY KEY (id),"
                 "  UNIQUE KEY uk_url_hash (url_hash),"
-                "  KEY idx_content_hash (content_hash)"
+                "  KEY idx_content_hash (content_hash),"
+                "  KEY idx_fetched (fetched_at, id)"
                 ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4";
 
     }  // namespace

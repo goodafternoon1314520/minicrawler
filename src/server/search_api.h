@@ -16,12 +16,14 @@ namespace mc {
         QueryMode mode = QueryMode::kAnd;
         bool snippets = true;
         bool proximity = true;              // 邻近度加分：prox=0可以关掉，对比排序效果用
+        bool fold = true;                   // 折叠近似重复：fold=0关闭
     };
 
     struct ApiLimits {
         size_t max_k = 50;
         size_t max_query_bytes = 256;
         size_t snippet_bytes = 240;
+        int fold_distance = 3;
     };
 
 // 校验并取出参数：q（必填，≤ max_query_bytes）、k（1..max_k，默认 10）、mode（and|or，默认 and）、

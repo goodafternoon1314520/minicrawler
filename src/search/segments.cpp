@@ -84,4 +84,12 @@ namespace mc {
         return res;
     }
 
+    bool IndexSnapshot::is_live(uint32_t id) const {
+        if (id >= slots_)
+            return false;
+        const size_t i = static_cast<size_t>(std::upper_bound(bases_.begin(), bases_.end(), id) - bases_.begin()) - 1;
+        const Segment& s = segs_[i];
+        return !s.dead || !s.dead->test(id - s.base);
+    }
+
 }  // namespace mc

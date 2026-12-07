@@ -9,6 +9,7 @@
 #include "server/http_parser.h"
 #include "server/search_api.h"
 #include "search/bytes.h"
+#include "fake_searchable.h"
 
 namespace {
 
@@ -210,4 +211,45 @@ TEST(SearchApiRenderTest, PhraseQueriesWorkAndWarnOnlyForIndexesWithoutPositions
     p.q = "inverted index";  // 没有引号：不需要位置信息，也就没有警告
     json = mc::render_search_json(old, nullptr, p, mc::ApiLimits(), nullptr);
     EXPECT_EQ(json.find("warning"), npos);
+}
+
+TEST(SearchApiParamsTest, FoldParameter) {
+    mc::SearchParams p;
+    std::string err;
+    ASSERT_TRUE(mc::parse_search_params(req("/search?q=x"), mc::ApiLimits(), &p, &err));
+    EXPECT_TRUE(p.fold);
+    ASSERT_TRUE(mc::parse_search_params(req("/search?q=x&fold=0"), mc::ApiLimits(), &p, &err)) << err;
+    EXPECT_FALSE(p.fold);
+    EXPECT_FALSE(mc::parse_search_params(req("/search?q=x&fold=yes"), mc::ApiLimits(), &p, &err));
+    EXPECT_EQ(err.find("yes"), npos);
+}
+
+TEST(SearchApiRenderTest, NearDuplicatesAreFoldedUnderTheTopRankedCopy) {
+    FakeSearchable s;
+    const uint64_t A = 0x0123456789ABCDEFULL;
+    s.add("http://x/a", A, "Original");
+    s.add("http://x/b", A ^ 0x1, "Copy");
+    s.add("http://x/c", ~A, "Other");
+    s.canned = {{0, 3.0}, {1, 2.0}, {2, 1.0}};
+
+    mc::SearchParams p;
+    p.q = "anything";
+    p.k = 2;
+    p.snippets = false;
+    std::string json = mc::render_search_json(s, nullptr, p, mc::ApiLimits(), nullptr);
+    ASSERT_TRUE(jsoncheck::is_valid_json(json)) << json;
+    EXPECT_NE(json.find("\"total\":3"), npos);  // total 是折叠之前的文档数
+    EXPECT_NE(json.find("\"folded\":1"), npos);
+    EXPECT_NE(json.find("\"duplicates\":1"), npos);
+    EXPECT_NE(json.find("\"duplicate_urls\":[\"http://x/b\"]"), npos);
+    EXPECT_NE(json.find("http://x/c"), npos);   // 折叠之后空出来的位置由后面的结果补上
+    EXPECT_EQ(json.find("\"rank\":3"), npos);
+
+    p.fold = false;
+    p.k = 3;
+    json = mc::render_search_json(s, nullptr, p, mc::ApiLimits(), nullptr);
+    ASSERT_TRUE(jsoncheck::is_valid_json(json)) << json;
+    EXPECT_EQ(json.find("duplicates"), npos);
+    EXPECT_EQ(json.find("folded"), npos);
+    EXPECT_NE(json.find("\"rank\":3"), npos);
 }

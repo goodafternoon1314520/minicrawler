@@ -9,6 +9,7 @@
 //     doc_delta：第一个就是文档号本身，之后是与前一个的差（≥ 1）
 //     pos_delta：同理，第一个是位置本身，之后是差（≥ 1）
 //   u64 校验和（小端）：前面所有字节的 FNV-1a
+// 版本3：每篇文档在body_start之后多一个u64（小端）simhash
 #include "search/index.h"
 
 #include <algorithm>
@@ -24,11 +25,13 @@
 #include "search/bytes.h"
 #include "search/tokenizer.h"
 #include "search/delete_set.h"
+#include "text/fingerprint.h"
 
 namespace mc {
     namespace {
 
         constexpr size_t kMaxStr = 1 << 20;
+        constexpr size_t kMinSimhashBytes = 128;            // 更短的正文不算指纹：simhash对短文不稳定
 
         bool fail(std::string* err, const std::string& msg) {
             if (err) *err = msg;
@@ -65,7 +68,9 @@ namespace mc {
         }
 
         const uint32_t id = static_cast<uint32_t>(docs_.size());
-        docs_.push_back(DocInfo{url, title, len, body_start});
+        const uint64_t sh = text.size() >= kMinSimhashBytes ? simhash64(text) : 0;
+        has_simhash_ = true;
+        docs_.push_back(DocInfo{url, title, len, body_start, sh});
         total_length_ += len;
         for (const auto& [term, a] : acc) {
             TermData& td = terms_[term];
@@ -401,16 +406,18 @@ namespace mc {
 // ---------- 序列化 ----------
 
     std::string Index::serialize() const {
-        const bool v2 = has_positions_;  // 没有位置信息的索引（读自版本 1 的文件）原样写回版本 1
+        const uint32_t ver = !has_positions_ ? 1u : (has_simhash_ ? 3u : 2u);       // 读自旧文件的索引原样写回旧版本
+        const bool v2 = ver >= 2;
         ByteWriter w;
         w.bytes(std::string_view("MCIX", 4));
-        w.u32(v2 ? 2 : 1);
+        w.u32(ver);
         w.varint(docs_.size());
         for (const DocInfo& d : docs_) {
             w.str(d.url);
             w.str(d.title);
             w.varint(d.length);
             if (v2) w.varint(d.body_start);
+            if (ver == 3) w.u64(d.simhash);
         }
 
         std::vector<const std::pair<const std::string, TermData>*> sorted;
@@ -464,8 +471,9 @@ namespace mc {
         r.bytes(4, &magic);
         if (magic != std::string_view("MCIX", 4)) return fail(err, "bad magic: not a minicrawler index");
         if (!r.u32(&version)) return fail(err, "truncated header");
-        if (version != 1 && version != 2) return fail(err, "unsupported index version " + std::to_string(version));
-        const bool v2 = (version == 2);
+        if (version < 1 || version > 3) return fail(err, "unsupported index version " + std::to_string(version));
+        const bool v2 = version >= 2;
+        const bool v3 = (version == 3);
 
         uint64_t num_docs = 0;
         if (!r.varint(&num_docs) || num_docs > 0xFFFFFFFFull || num_docs > r.remaining() / 3)  // 每篇文档至少占 3 字节
@@ -473,6 +481,7 @@ namespace mc {
 
         Index idx;
         idx.has_positions_ = v2;
+        idx.has_simhash_ = v3;
         idx.docs_.reserve(static_cast<size_t>(num_docs));
         for (uint64_t i = 0; i < num_docs; ++i) {
             DocInfo d;
@@ -486,6 +495,12 @@ namespace mc {
                 if (!r.varint(&bs) || bs > 0xFFFFFFFFull || (bs != 0 && bs <= kFieldGap))
                     return fail(err, "invalid body offset");
                 d.body_start = static_cast<uint32_t>(bs);
+            }
+            if (v3) {
+                uint64_t sh = 0;
+                if (!r.u64(&sh))
+                    return fail(err, "truncated document table");
+                d.simhash = sh;
             }
             idx.total_length_ += len;
             idx.docs_.push_back(std::move(d));

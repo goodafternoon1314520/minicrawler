@@ -144,3 +144,16 @@ terms); it is computed for every candidate, so top-k stays an exact prefix of th
 The loader validates positions too (counts, ranges, strict ordering, and tf == positions + 2 * title positions).
 Version-1 files load without positions: phrase queries degrade to AND of their words and the response carries a
 warning; saving such an index writes version 1 again.
+
+## Continuous sync and duplicate folding
+
+`IndexSyncer` reads rows strictly after a `(fetched_at, id)` watermark (rows younger than `lag` seconds are hidden,
+so same-second late writers can't be skipped), adds them batch by batch, and stores the watermark in the same
+`MANIFEST` commit as the documents. It never runs ahead of the data, a quiet system produces no generations, and a
+crash resumes from the last committed batch. Deletions are found by diffing URL sets (`reconcile`), refused when
+they would remove a large fraction of the index.
+
+Every document with >= 128 bytes of text carries a 64-bit simhash in the segment file (0 = unknown). At query time
+the top 5k hits are folded greedily: a hit joins the first group whose representative is within the Hamming
+threshold, otherwise it starts a group. `SimhashIndex` splits the hash into four 16-bit bands; two values within
+distance 3 must agree on at least one band (pigeonhole), so band lookup plus verification is exact for d <= 3.

@@ -42,6 +42,8 @@ namespace mc {
         const Segment* find_segment(uint64_t id) const;
         uint64_t generation() const { return generation_; }
         size_t deleted_docs() const { return static_cast<size_t>(slots_) - live_docs_; }
+        uint32_t doc_slots() const override { return static_cast<uint32_t>(slots_); }
+        bool is_live(uint32_t id) const override;
 
     private:
         IndexSnapshot() = default;

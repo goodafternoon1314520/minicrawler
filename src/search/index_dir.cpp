@@ -559,4 +559,14 @@ namespace mc {
         for (const fs::path& p : doomed) fs::remove(p, ec);
     }
 
+    std::vector<std::string> IndexWriter::urls() const {
+        std::vector<std::string> out;
+        out.reserve(url_map_.size() + pending_pos_.size());
+        for (const auto& kv : url_map_)
+            out.push_back(kv.first);
+        for (const auto& kv : pending_pos_)
+            out.push_back(kv.first);            // add() 会先把已提交的同名文档标记删除，所以两边不会重复
+        return out;
+    }
+
 }  // namespace mc

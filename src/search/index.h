@@ -116,6 +116,9 @@ namespace mc {
         std::string serialize() const;
         static bool deserialize(std::string_view bytes, Index* out, std::string* err);
 
+        uint32_t doc_slots() const override{ return static_cast<uint32_t>(docs_.size()); }
+        bool has_simhash() const { return has_simhash_; }           // 版本1，2的文件加载出来是false
+
     private:
         // 找出含有这个短语的所有文档，结果是一份"虚拟的倒排表"：tf = 加权的短语出现次数
         std::vector<Posting> match_phrase(const Phrase& ph) const;
@@ -124,6 +127,7 @@ namespace mc {
         std::unordered_map<std::string, TermData> terms_;
         uint64_t total_length_ = 0;
         bool has_positions_ = true;  // 新建的索引总是带位置；加载版本 1 的文件得到的是 false
+        bool has_simhash_ = true;
     };
 
 }  // namespace mc

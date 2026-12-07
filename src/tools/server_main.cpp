@@ -3,6 +3,7 @@
 //   --text-dir     用于摘要：读取 file:// URL 对应的文件（只允许 DIR 之内）。配合 mc-index --from-dir 使用
 //   --mysql-text   用于摘要：从 MySQL 的 documents 表取正文（需要 MC_DB_* 环境变量）
 //   SIGHUP 重新加载索引文件；SIGINT / SIGTERM 优雅退出
+//   --watch-ms N（每 N 毫秒检查一次段目录有没有新的一代，有就热加载；仅 --index-dir）、--fold-distance N
 #include <pthread.h>
 #include <signal.h>
 
@@ -12,6 +13,7 @@
 #include <memory>
 #include <string>
 #include <thread>
+#include <chrono>
 
 #include "search/index.h"
 #include "search/text_source.h"
@@ -48,6 +50,7 @@ int main(int argc, char** argv) {
     pthread_sigmask(SIG_BLOCK, &sigs, nullptr);
 
     std::string index_path, index_dir, text_dir;
+    long watch_ms = 0;
     bool mysql_text = false;
     mc::ServerOptions opt;
     for (int i = 1; i < argc; ++i) {
@@ -58,6 +61,11 @@ int main(int argc, char** argv) {
         else if (a == "--text-dir" && i + 1 < argc) text_dir = argv[++i];
         else if (a == "--index-dir" && i + 1 < argc) index_dir = argv[++i];
         else if (a == "--mysql-text") mysql_text = true;
+        else if (a == "--watch-ms" && i + 1 < argc && to_long(argv[i + 1], &v) && v >= 0) { watch_ms = v; ++i; }
+        else if (a == "--fold-distance" && i + 1 < argc && to_long(argv[i + 1], &v) && v >= 0) {
+            opt.api.fold_distance = static_cast<int>(std::min(v, 16L));
+            ++i;
+        }
         else if ((a == "--port" || a == "--workers" || a == "--queue" || a == "--max-conn" ||
                   a == "--header-timeout-ms" || a == "--max-k") && i + 1 < argc && to_long(argv[i + 1], &v) && v >= 0) {
             ++i;
@@ -119,6 +127,13 @@ int main(int argc, char** argv) {
         factory = [text_dir]() -> std::unique_ptr<mc::TextSource> { return std::make_unique<mc::DirTextSource>(text_dir); };
     }
 
+    uint64_t initial_gen = 0;
+    if (!index_dir.empty()) {
+        mc::Manifest m;
+        std::string e;
+        if (mc::read_manifest_file(index_dir + "/" + mc::kManifestName, &m, &e))
+            initial_gen = m.generation;
+    }
     mc::SearchServer server(opt, index, loader, factory);
     if (!server.start(&err)) {
         std::cerr << "cannot start: " << err << "\n";
@@ -129,6 +144,8 @@ int main(int argc, char** argv) {
 
     std::atomic<bool> quit{false};
     std::thread signal_thread([&] {
+        uint64_t last_gen = initial_gen;
+        auto next_check = std::chrono::steady_clock::now();
         while (!quit) {
             timespec ts{0, 200 * 1000 * 1000};  // 每 200ms 醒来看一眼 quit
             const int s = sigtimedwait(&sigs, nullptr, &ts);
@@ -138,6 +155,17 @@ int main(int argc, char** argv) {
             } else if (s == SIGINT || s == SIGTERM) {
                 std::cerr << "shutting down\n";
                 server.stop();
+            }
+            // 轮询 MANIFEST：写入者每次提交都会换一个新的代数。读一个几十字节的文件，比信号和 pid 文件省心
+            if (watch_ms > 0 && !index_dir.empty() && std::chrono::steady_clock::now() >= next_check) {
+                next_check = std::chrono::steady_clock::now() + std::chrono::milliseconds(watch_ms);
+                mc::Manifest m;
+                std::string e;
+                if (mc::read_manifest_file(index_dir + "/" + mc::kManifestName, &m, &e) && m.generation != last_gen) {
+                    last_gen = m.generation;
+                    std::cerr << "[server] generation " << m.generation << " detected, reloading\n";
+                    server.request_reload();
+                }
             }
         }
     });
